@@ -2,6 +2,8 @@
 
 Cloud window start: 2026-12-13T13:49:11Z (scripts/deploy.sh, AWS ap-southeast-2, profile deployer). Hard limit 2 h: destroy by 2026-12-13T15:49:11Z at the latest.
 
+Disk check (2026-12-13): after cleanup and compaction, free 40.67 GB vs baseline 42 GB, Docker at baseline: passed.
+
 ## Baseline (2026-12-13, before any build)
 
 - Free space on C: 42 GB (`df -BG`).
