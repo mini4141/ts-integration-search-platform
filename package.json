@@ -1,0 +1,40 @@
+{
+  "name": "ts-integration-search-platform",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20 <21"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --project unit",
+    "test:integration": "vitest run --project integration"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@aws-sdk/client-secrets-manager": "^3.1189.0",
+    "@elastic/elasticsearch": "8",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^6.1.5",
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "@opentelemetry/api": "^1.9.1",
+    "@opentelemetry/auto-instrumentations-node": "^0.81.0",
+    "@opentelemetry/exporter-trace-otlp-grpc": "^0.223.2",
+    "@opentelemetry/sdk-node": "^0.223.2",
+    "csv-parse": "^7.0.3",
+    "fastify": "^5.12.9",
+    "kafkajs": "^2.2.4",
+    "mongodb": "6",
+    "pino": "^10.4.0",
+    "prom-client": "^15.1.3"
+  },
+  "devDependencies": {
+    "@types/node": "20",
+    "testcontainers": "^11.14.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

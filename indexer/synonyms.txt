@@ -1,0 +1,7 @@
+# Search-time synonyms (Solr format), applied by the product_search analyzer.
+tv, television
+laptop, notebook, ultrabook
+sneakers, trainers
+sofa, couch
+earbuds, earphones, headphones
+espresso machine, coffee machine

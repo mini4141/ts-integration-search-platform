@@ -1,0 +1,26 @@
+# OTLP in; traces printed (debug exporter, detailed) and turned into span metrics for Prometheus.
+receivers:
+  otlp:
+    protocols:
+      grpc: {endpoint: 0.0.0.0:4317}
+      http: {endpoint: 0.0.0.0:4318}
+processors:
+  batch: {}
+connectors:
+  spanmetrics:
+    namespace: traces.span.metrics
+    histogram: {explicit: {buckets: [5ms, 10ms, 25ms, 50ms, 100ms, 250ms, 500ms, 1s]}}
+exporters:
+  debug: {verbosity: detailed, sampling_initial: 1000, sampling_thereafter: 1}
+  prometheus: {endpoint: 0.0.0.0:8889}
+service:
+  telemetry:
+    logs: {encoding: json}
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [debug, spanmetrics]
+    metrics:
+      receivers: [spanmetrics]
+      exporters: [prometheus]

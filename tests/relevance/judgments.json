@@ -1,0 +1,12 @@
+[
+  {"q": "tv", "category": "tv", "relevant": ["partner-a:A-HERO-01"], "why": "synonym tv -> television, facet filter"},
+  {"q": "television", "relevant": ["partner-a:A-HERO-01", "partner-a:A-HERO-02"], "why": "synonym television -> TV"},
+  {"q": "notebook", "relevant": ["partner-a:A-HERO-03"], "why": "synonym notebook -> laptop, ultrabook"},
+  {"q": "trainers", "relevant": ["partner-a:A-HERO-04"], "why": "synonym trainers -> sneakers"},
+  {"q": "couch", "relevant": ["partner-a:A-HERO-05"], "why": "synonym couch -> sofa"},
+  {"q": "earphones", "relevant": ["partner-a:A-HERO-06", "partner-a:A-HERO-08"], "why": "synonym earphones -> earbuds, headphones"},
+  {"q": "coffee machine", "relevant": ["partner-a:A-HERO-07"], "why": "multi-word synonym coffee machine -> espresso machine"},
+  {"q": "nordvik headphones", "relevant": ["partner-a:A-HERO-08"], "why": "brand and product words"},
+  {"q": "mirrorless camera", "category": "cameras", "relevant": ["partner-a:A-HERO-09"], "why": "phrase words with a category facet"},
+  {"q": "air fryer", "relevant": ["partner-a:A-HERO-10"], "why": "popularity boost among many air fryers"}
+]

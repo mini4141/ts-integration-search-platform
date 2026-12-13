@@ -1,0 +1,12 @@
+# Pages go to the connectors service's mock pager (no real paging service is called).
+route:
+  receiver: oncall
+  group_by: [alertname]
+  group_wait: 5s
+  group_interval: 30s
+  repeat_interval: 1h
+receivers:
+  - name: oncall
+    webhook_configs:
+      - url: http://connectors:8081/oncall/page
+        send_resolved: true

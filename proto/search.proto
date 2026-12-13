@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package search;
+
+// Product search over the `products` index: full text with synonyms, a category filter,
+// popularity boosting and facets.
+service Search {
+  rpc Query (QueryRequest) returns (QueryResponse);
+}
+
+message QueryRequest {
+  string q = 1;
+  string category = 2; // optional facet filter
+  int32 size = 3;      // default 10
+}
+
+message Hit {
+  string id = 1;
+  string title = 2;
+  string brand = 3;
+  string category = 4;
+  double price = 5;
+  double popularity = 6;
+  double score = 7;
+}
+
+message Bucket {
+  string key = 1;
+  int64 count = 2;
+}
+
+message QueryResponse {
+  int64 total = 1;
+  int32 took_ms = 2;
+  repeated Hit hits = 3;
+  repeated Bucket category_facets = 4;
+  repeated Bucket brand_facets = 5;
+}

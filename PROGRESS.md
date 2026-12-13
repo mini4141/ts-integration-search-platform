@@ -1,0 +1,55 @@
+# PROGRESS
+
+Cloud window start: _not started_
+
+## Baseline (2026-12-13, before any build)
+
+- Free space on C: 42 GB (`df -BG`).
+- Docker: 3 images 2.842 GB (pgvector/pgvector:pg17, alpine/ollama:0.33.2, timescale/timescaledb), 3 containers (casebook-embeddings, casebook-vector-db, roblox-trend-analytics-postgres-1), 10 volumes, networks bridge, casebook_default, host, kind, none, roblox-trend-analytics_default, build cache 0 B, no kind clusters.
+- Docker WSL disk `docker_data.vhdx`: 8.24 GB (measured right after the first pnpm resolve, so the true baseline is at most this).
+- Caches: npm-cache 2,100 MB, pip cache 147 MB, Terraform plugin cache 1,768 MB, pnpm (host) 4,364 MB, Trivy (`%LOCALAPPDATA%\trivy`) 3,201 MB.
+- Project-owned Docker resources carry the label `project=ts-integration-search-platform` or the compose project name `tsis`.
+
+## Phase 0: scaffold
+
+- [ ] Repo layout from SPECS §4
+- [ ] README.md, PROGRESS.md, docs/DECISIONS.md, .gitignore, .gitattributes, .env.example
+- [ ] CI workflow
+
+## Coverage matrix (SPECS §2)
+
+- [ ] TypeScript and Node.js services
+- [ ] Elasticsearch indexing and search (analyzers, facets, boosts)
+- [ ] Search relevance measurement
+- [ ] Apache Kafka pipelines
+- [ ] MongoDB
+- [ ] gRPC
+- [ ] Python worker
+- [ ] Kubernetes, Helm
+- [ ] GitOps with ArgoCD
+- [ ] Terraform on AWS
+- [ ] OpenTelemetry, Prometheus, Grafana, alerting
+- [ ] On-call practice and runbooks, CI/CD, image scanning
+
+## Phase 1: local (SPECS §9)
+
+- [ ] `tests/`: Vitest, pytest, integration, relevance
+- [ ] `logs/`: Kafka lag, ES query, recall, drill
+- [ ] `screenshots/01-argocd.png`, `02-grafana.png`
+- [ ] `scripts/test-all.sh` green
+- [ ] CI green on `main`
+
+## Phase 2: cloud (SPECS §10)
+
+- [ ] `screenshots/01-cloud-argocd.png`, `02-cloud-grafana.png`
+- [ ] `logs/cloud-run.txt`, `resources.txt`
+
+## Phase 3: destroy (SPECS §11)
+
+- [ ] `destroy.sh` deletes ArgoCD apps and LoadBalancers, empties S3 and ECR, runs `terraform destroy`
+- [ ] `verify-destroyed.sh` exit 0, output in `proof/phase3-destroy/`
+
+## Phase 4: write-up
+
+- [ ] `docs/PORTFOLIO.md`
+- [ ] `README.md` current

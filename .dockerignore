@@ -1,0 +1,11 @@
+node_modules
+dist
+.local
+.git
+proof
+infra
+charts
+gitops
+feeds
+worker
+.env

@@ -1,0 +1,14 @@
+# Kubernetes side of the same files: alert rules and the dashboard as ConfigMaps in "monitoring".
+# Prometheus mounts tsis-alerts; the Grafana sidecar loads ConfigMaps labelled grafana_dashboard=1.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: monitoring
+generatorOptions:
+  disableNameSuffixHash: true
+configMapGenerator:
+  - name: tsis-alerts
+    files: [prometheus/alerts.yml]
+  - name: tsis-dashboard
+    files: [grafana/dashboards/tsis.json]
+    options:
+      labels: {grafana_dashboard: "1"}

@@ -1,0 +1,28 @@
+# Same file on Compose (mounted) and Kubernetes (ConfigMap from observability/kustomization.yaml).
+groups:
+  - name: pipeline
+    rules:
+      - alert: IndexerLagNotDraining
+        # Records are waiting for the indexer and nothing is being indexed.
+        expr: |
+          sum(kafka_consumergroup_lag{group="indexer"}) > 0
+          unless on() sum(rate(indexer_indexed_records_total[1m])) > 0
+        for: 30s
+        labels: {severity: page, team: search}
+        annotations:
+          summary: "Indexer lag is {{ $value }} records and not draining"
+          runbook: runbooks/indexer-lag.md
+      - alert: KafkaConsumerLagHigh
+        expr: max by (group) (kafka_consumergroup_lag) > 50000
+        for: 2m
+        labels: {severity: warning, team: search}
+        annotations:
+          summary: "Consumer group {{ $labels.group }} is {{ $value }} records behind"
+          runbook: runbooks/indexer-lag.md
+      - alert: SearchErrors
+        expr: sum(rate(http_request_duration_seconds_count{app="search", code=~"5.."}[5m])) > 0.1
+        for: 2m
+        labels: {severity: page, team: search}
+        annotations:
+          summary: "Search API returns 5xx"
+          runbook: runbooks/search-errors.md
