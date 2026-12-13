@@ -5,6 +5,7 @@ import { env, INDEX, TOPIC_ENRICHED } from '../../common/src/config.js';
 import { httpServer, registry } from '../../common/src/http.js';
 import { ensureTopics, kafka } from '../../common/src/kafka.js';
 import { log } from '../../common/src/log.js';
+import { waitFor } from '../../common/src/retry.js';
 import { connectMongo } from '../../common/src/mongo.js';
 import { indexBatch } from './indexer.js';
 import { ensureIndex, type EnrichedProduct } from './products-index.js';
@@ -13,12 +14,11 @@ const indexed = new client.Counter({ name: 'indexer_indexed_records_total', help
 const bulkSeconds = new client.Histogram({ name: 'indexer_bulk_duration_seconds', help: 'Bulk request duration', buckets: [0.05, 0.1, 0.25, 0.5, 1, 2, 5], registers: [registry] });
 
 const es = new Client({ node: env.esUrl });
-const { client: mongo, db } = await connectMongo();
-await ensureIndex(es, INDEX);
+const { client: mongo, db } = await waitFor('mongodb', () => connectMongo());
+await waitFor('elasticsearch', () => ensureIndex(es, INDEX));
 const k = kafka('indexer');
 const admin = k.admin();
-await admin.connect();
-await ensureTopics(admin);
+await waitFor('kafka', async () => { await admin.connect(); await ensureTopics(admin); });
 await admin.disconnect();
 
 const consumer = k.consumer({ groupId: 'indexer', maxBytesPerPartition: 4 * 1024 * 1024 });

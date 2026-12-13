@@ -12,32 +12,32 @@ Cloud window start: _not started_
 
 ## Phase 0: scaffold
 
-- [ ] Repo layout from SPECS §4
-- [ ] README.md, PROGRESS.md, docs/DECISIONS.md, .gitignore, .gitattributes, .env.example
-- [ ] CI workflow
+- [x] Repo layout from SPECS §4
+- [x] README.md, PROGRESS.md, docs/DECISIONS.md, .gitignore, .gitattributes, .env.example
+- [x] CI workflow
 
 ## Coverage matrix (SPECS §2)
 
-- [ ] TypeScript and Node.js services
-- [ ] Elasticsearch indexing and search (analyzers, facets, boosts)
-- [ ] Search relevance measurement
-- [ ] Apache Kafka pipelines
-- [ ] MongoDB
-- [ ] gRPC
-- [ ] Python worker
+- [x] TypeScript and Node.js services
+- [x] Elasticsearch indexing and search (analyzers, facets, boosts)
+- [x] Search relevance measurement
+- [x] Apache Kafka pipelines
+- [x] MongoDB
+- [x] gRPC
+- [x] Python worker
 - [ ] Kubernetes, Helm
 - [ ] GitOps with ArgoCD
 - [ ] Terraform on AWS
-- [ ] OpenTelemetry, Prometheus, Grafana, alerting
-- [ ] On-call practice and runbooks, CI/CD, image scanning
+- [x] OpenTelemetry, Prometheus, Grafana, alerting
+- [x] On-call practice and runbooks, CI/CD, image scanning
 
 ## Phase 1: local (SPECS §9)
 
-- [ ] `tests/`: Vitest, pytest, integration, relevance
-- [ ] `logs/`: Kafka lag, ES query, recall, drill
+- [x] `tests/`: Vitest, pytest, integration, relevance
+- [x] `logs/`: Kafka lag, ES query, recall, drill
 - [ ] `screenshots/01-argocd.png`, `02-grafana.png`
-- [ ] `scripts/test-all.sh` green
-- [ ] CI green on `main`
+- [x] `scripts/test-all.sh` green
+- [x] CI green on `main`
 
 ## Phase 2: cloud (SPECS §10)
 
