@@ -1,4 +1,4 @@
-# 2026-12-13T12:54:57Z index products
+# 2026-12-13T13:15:18Z index products
 Elasticsearch 8.19.8, cluster docker-cluster
 
 # search analyzer: 'tv' and 'coffee machine' expand through the synonym file
@@ -57,13 +57,13 @@ coffee machine -> coffee, espresso, machine
 }
 
 # response
-3155 hits in 38 ms
-    6.614  partner-a:A-HERO-01    Aurora OLED Television 65 inch           tv     popularity 97.56
-    5.867  partner-a:A-HERO-02    Lumen QLED TV 55 inch                    tv     popularity 91.88
-    2.894  partner-a:A-009296     Corsa Compact QLED Television 75 inch    tv     popularity 67.48
+3155 hits in 9 ms
+    6.646  partner-a:A-HERO-01    Aurora OLED Television 65 inch           tv     popularity 97.56
+    5.895  partner-a:A-HERO-02    Lumen QLED TV 55 inch                    tv     popularity 91.88
+    2.907  partner-a:A-009296     Corsa Compact QLED Television 75 inch    tv     popularity 67.48
 category facet: {'tv': 3155}
 brand facet:    {'Aurora': 286, 'Solace': 275, 'Orbit': 273, 'Lumen': 272, 'Pinecrest': 268, 'Vela': 268, 'Halden': 263, 'Nordvik': 262, 'Corsa': 261, 'Tamarind': 255}
 
 # index document count = run count (latest partner-a run)
-run b938d9e5-e115-4e9a-be26-b5063cbb1744: count 20000, documents in the index with this run_id: 20000
+run 68c42e2d-b582-44ae-8608-180804678d07: count 20000, documents in the index with this run_id: 20000
 documents in the index (all partners): 25000

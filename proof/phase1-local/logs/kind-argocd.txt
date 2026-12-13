@@ -1,0 +1,165 @@
+# 2026-12-13T13:18:14Z kind cluster 'tsis', ArgoCD app of apps from GitHub at 03b7109
+Creating cluster "tsis" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 3m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 3m0s for control-plane = Ready ⏳
+ • Ready after 15s 💚
+Set kubectl context to "kind-tsis"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-tsis --kubeconfig C:/Users/ThinkPad/Pictures/mmvie-v3/weeks/week-3/repos/11-ts-integration-search-platform/.local/kubeconfig-kind
+
+Thanks for using kind! 😊
+ Image tsis-worker:local Building 
+ Image tsis-node:local Building 
+ Image tsis-node:local Built 
+ Image tsis-worker:local Built 
+Image: "tsis-node:local" with ID "sha256:1d4595b72e5bcc0a6a8e155d0a69857605038967333a998ff4942d1005f01877" not yet present on node "tsis-control-plane", loading...
+Image: "tsis-worker:local" with ID "sha256:c68b374e287296f71d433a1c4a4edf6c133b21ed1011d448285281e3ef49f0ac" not yet present on node "tsis-control-plane", loading...
+[13:21:18] argocd (chart 10.20.9)
+[13:24:20] root application at 03b71095f62b3890ce0e81020cf4b1eef1b70a55
+[13:24:22] waiting for every application to be Synced and Healthy
+[13:39:31] applications: grafana=Synced/Healthy observability-config=Synced/Healthy prometheus=Synced/Healthy root=Synced/Healthy tsis=Synced/Healthy 
+NAME                   SYNC STATUS   HEALTH STATUS
+grafana                Synced        Healthy
+observability-config   Synced        Healthy
+prometheus             Synced        Healthy
+root                   Synced        Healthy
+tsis                   Synced        Healthy
+
+NAME  	NAMESPACE	REVISION	UPDATED                              	STATUS  	CHART          	APP VERSION
+argocd	argocd   	1       	2026-12-13 20:21:20.2188997 +0700 +07	deployed	argo-cd-10.20.9	v3.6.6     
+
+NAMESPACE            NAME                                               READY   STATUS    RESTARTS        AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+argocd               argocd-application-controller-0                    1/1     Running   0               15m   10.244.0.9    tsis-control-plane   <none>           <none>
+argocd               argocd-applicationset-controller-d5f779854-rsd6d   1/1     Running   0               15m   10.244.0.8    tsis-control-plane   <none>           <none>
+argocd               argocd-redis-8564648684-5mj29                      1/1     Running   0               15m   10.244.0.7    tsis-control-plane   <none>           <none>
+argocd               argocd-repo-server-65957984bb-wcqsl                1/1     Running   0               15m   10.244.0.6    tsis-control-plane   <none>           <none>
+argocd               argocd-server-6b698cdddc-p8dbk                     1/1     Running   0               15m   10.244.0.10   tsis-control-plane   <none>           <none>
+monitoring           grafana-7cb9646b5b-8dqnh                           2/2     Running   0               14m   10.244.0.20   tsis-control-plane   <none>           <none>
+monitoring           prometheus-alertmanager-0                          2/2     Running   0               14m   10.244.0.22   tsis-control-plane   <none>           <none>
+monitoring           prometheus-server-86648f97f4-j8lpv                 2/2     Running   0               14m   10.244.0.21   tsis-control-plane   <none>           <none>
+tsis                 connectors-7747fb5687-5dkcx                        1/1     Running   5 (9m ago)      15m   10.244.0.13   tsis-control-plane   <none>           <none>
+tsis                 elasticsearch-86f7ddb455-vbtt7                     1/1     Running   0               15m   10.244.0.19   tsis-control-plane   <none>           <none>
+tsis                 indexer-db87dfc84-nvcks                            1/1     Running   7 (5m19s ago)   15m   10.244.0.14   tsis-control-plane   <none>           <none>
+tsis                 kafka-647b85fdfc-2jr6q                             1/1     Running   0               15m   10.244.0.17   tsis-control-plane   <none>           <none>
+tsis                 mongodb-5496fcd644-dgkhj                           1/1     Running   0               15m   10.244.0.12   tsis-control-plane   <none>           <none>
+tsis                 otel-collector-75b6677bfc-vf4b6                    1/1     Running   0               15m   10.244.0.16   tsis-control-plane   <none>           <none>
+tsis                 s3mock-58d8bfdfff-zq79w                            1/1     Running   0               15m   10.244.0.15   tsis-control-plane   <none>           <none>
+tsis                 search-74c86d76b7-hxg74                            1/1     Running   5 (3m15s ago)   15m   10.244.0.11   tsis-control-plane   <none>           <none>
+tsis                 worker-fb496cfc4-xps8g                             1/1     Running   1 (9m28s ago)   15m   10.244.0.18   tsis-control-plane   <none>           <none>
+
+# feed files into the in-cluster S3 stand-in
+uploaded /tmp/partner-a.jsonl (3963547 bytes) to s3://feeds/partner-a.jsonl
+uploaded /tmp/partner-b.csv (315597 bytes) to s3://feeds/partner-b.csv
+connector partner-a registered
+connector partner-b registered
+
+# 2026-12-13T13:39:48Z connector run 42414120-4618-41c1-9670-97db3b21d576 for partner-a
+time    status      published   enricher_lag   indexer_lag    indexed
++1s     running             0           1000           398          0
++6s     running             0           4500          8720       1126
++10s    published       20000              0         15668       5332
++15s    published       20000              0         10347      11653
++19s    published       20000              0          3448      18552
++23s    complete        20000              0             0      20000
+
+run 42414120-4618-41c1-9670-97db3b21d576: 20000 records, published in 8.8 s, searchable after 20.7 s (started 2026-12-13T13:39:47.242Z, complete 2026-12-13T13:40:07.956Z)
+within a minute: yes
+
+# GET /search?q=tv&category=tv&size=3   (synonym tv -> television, category facet filter, popularity boost)
+{
+    "total": 2499,
+    "took_ms": 652,
+    "hits": [
+        {
+            "id": "partner-a:A-HERO-01",
+            "title": "Aurora OLED Television 65 inch",
+            "brand": "Aurora",
+            "category": "tv",
+            "price": 499,
+            "popularity": 97.56,
+            "score": 6.659
+        },
+        {
+            "id": "partner-a:A-HERO-02",
+            "title": "Lumen QLED TV 55 inch",
+            "brand": "Lumen",
+            "category": "tv",
+            "price": 499,
+            "popularity": 91.88,
+            "score": 5.906
+        },
+        {
+            "id": "partner-a:A-009296",
+            "title": "Corsa Compact QLED Television 75 inch",
+            "brand": "Corsa",
+            "category": "tv",
+            "price": 598.54,
+            "popularity": 67.48,
+            "score": 2.913
+        }
+    ],
+    "facets": {
+        "category": [
+            {
+                "key": "tv",
+                "count": 2499
+            }
+        ],
+        "brand": [
+            {
+                "key": "Aurora",
+                "count": 226
+            },
+            {
+                "key": "Orbit",
+                "count": 223
+            },
+            {
+                "key": "Solace",
+                "count": 221
+            },
+            {
+                "key": "Vela",
+                "count": 218
+            },
+            {
+                "key": "Pinecrest",
+                "count": 216
+            },
+            {
+                "key": "Nordvik",
+                "count": 211
+            },
+            {
+                "key": "Halden",
+                "count": 210
+            },
+            {
+                "key": "Lumen",
+                "count": 204
+            },
+            {
+                "key": "Corsa",
+                "count": 203
+            },
+            {
+                "key": "Kestrel",
+                "count": 198
+            }
+        ]
+    }
+}
+expected top hit partner-a:A-HERO-01: yes

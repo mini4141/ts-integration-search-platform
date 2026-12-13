@@ -1,11 +1,13 @@
-# 2026-12-13T12:55:31Z GET /search?q=couch with traceparent 00-75138d16f92b2aac1e9a9daea0c9b694-...-01
+# 2026-12-13T13:15:28Z GET /search?q=couch with traceparent 00-0f67ec53c49dd5fa4643c616f0cd0855-...-01
 HTTP 200
 
 # spans with this trace id in the OpenTelemetry Collector (debug exporter)
-trace 75138d16f92b2aac1e9a9daea0c9b694: 0 spans
+  13:15:28.861  search   Server  GET    id 96066e2d986f28a7 parent 112157dc77837e22 url.path=/search  [@opentelemetry/instrumentation-http]
+  13:15:28.862  search   Client  POST   id 97c59b33ed45dfc5 parent 96066e2d986f28a7 url.full=http://elasticsearch:9200/products/_search url.path=/products/_search  [@opentelemetry/instrumentation-undici]
+trace 0f67ec53c49dd5fa4643c616f0cd0855: 2 spans
 
 # span metrics exported to Prometheus (traces_span_metrics_calls_total, by service)
-  connectors 178
-  indexer 130
-  search 204
-  worker 40
+  connectors 213
+  indexer 423
+  search 230
+  worker 140

@@ -1,4 +1,4 @@
-# 2026-12-13T12:55:05Z gRPC Search.Query {q: 'television', size: 3} (proto/search.proto)
+# 2026-12-13T13:15:25Z gRPC Search.Query {q: 'television', size: 3} (proto/search.proto)
 {
   "hits": [
     {
@@ -8,7 +8,7 @@
       "category": "tv",
       "price": 499,
       "popularity": 97.56,
-      "score": 6.614
+      "score": 6.646
     },
     {
       "id": "partner-a:A-HERO-02",
@@ -17,7 +17,7 @@
       "category": "tv",
       "price": 499,
       "popularity": 91.88,
-      "score": 5.867
+      "score": 5.895
     },
     {
       "id": "partner-a:A-009296",
@@ -26,7 +26,7 @@
       "category": "tv",
       "price": 598.54,
       "popularity": 67.48,
-      "score": 2.894
+      "score": 2.907
     }
   ],
   "category_facets": [
@@ -78,13 +78,13 @@
     }
   ],
   "total": 3155,
-  "took_ms": 9
+  "took_ms": 10
 }
 
 # REST GET /search?q=television&size=3
 {
     "total": 3155,
-    "took_ms": 15,
+    "took_ms": 11,
     "hits": [
         {
             "id": "partner-a:A-HERO-01",
@@ -93,7 +93,7 @@
             "category": "tv",
             "price": 499,
             "popularity": 97.56,
-            "score": 6.614
+            "score": 6.646
         },
         {
             "id": "partner-a:A-HERO-02",
@@ -102,7 +102,7 @@
             "category": "tv",
             "price": 499,
             "popularity": 91.88,
-            "score": 5.867
+            "score": 5.895
         },
         {
             "id": "partner-a:A-009296",
@@ -111,7 +111,7 @@
             "category": "tv",
             "price": 598.54,
             "popularity": 67.48,
-            "score": 2.894
+            "score": 2.907
 
 # OpenAPI document served at /docs/json
 3.0.3 Product search API 1.0.0; paths: /search

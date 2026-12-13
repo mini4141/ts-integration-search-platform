@@ -1,17 +1,16 @@
-# 2026-12-13T12:54:42Z connector run b938d9e5-e115-4e9a-be26-b5063cbb1744 for partner-a
+# 2026-12-13T13:15:08Z connector run 68c42e2d-b582-44ae-8608-180804678d07 for partner-a
 time    status      published   enricher_lag   indexer_lag    indexed
-+1s     running             0           1500          2154        230
-+5s     published       20000           3500          9720       6563
-+9s     published       20000              0          3824      16176
-+12s    complete        20000              0             0      20000
++1s     running             0           1000          3312         36
++4s     published       20000              0         11273       8727
++8s     complete        20000              0             0      20000
 
-run b938d9e5-e115-4e9a-be26-b5063cbb1744: 20000 records, published in 4.2 s, searchable after 10.5 s (started 2026-12-13T12:54:41.800Z, complete 2026-12-13T12:54:52.298Z)
+run 68c42e2d-b582-44ae-8608-180804678d07: 20000 records, published in 3.4 s, searchable after 6.7 s (started 2026-12-13T13:15:07.428Z, complete 2026-12-13T13:15:14.145Z)
 within a minute: yes
 
 # GET /search?q=tv&category=tv&size=3   (synonym tv -> television, category facet filter, popularity boost)
 {
     "total": 3155,
-    "took_ms": 11,
+    "took_ms": 6,
     "hits": [
         {
             "id": "partner-a:A-HERO-01",
@@ -20,7 +19,7 @@ within a minute: yes
             "category": "tv",
             "price": 499,
             "popularity": 97.56,
-            "score": 6.614
+            "score": 6.646
         },
         {
             "id": "partner-a:A-HERO-02",
@@ -29,7 +28,7 @@ within a minute: yes
             "category": "tv",
             "price": 499,
             "popularity": 91.88,
-            "score": 5.867
+            "score": 5.895
         },
         {
             "id": "partner-a:A-009296",
@@ -38,7 +37,7 @@ within a minute: yes
             "category": "tv",
             "price": 598.54,
             "popularity": 67.48,
-            "score": 2.894
+            "score": 2.907
         }
     ],
     "facets": {

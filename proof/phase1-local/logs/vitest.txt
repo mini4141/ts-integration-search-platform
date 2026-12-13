@@ -1,0 +1,17 @@
+tsc: no type errors
+
+ RUN  v3.2.7 /app
+
+ ✓ |unit| search/src/query.test.ts > buildQuery > boosts by popularity and filters the category after the facets 14ms
+ ✓ |unit| search/src/query.test.ts > toResult > shapes hits and facet buckets 4ms
+ ✓ |unit| indexer/src/products-index.test.ts > products index > loads the synonym file into a search-time synonym graph 68ms
+ ✓ |unit| connectors/src/mapping.test.ts > applyMapping > turns a partner record into the canonical raw record 12ms
+ ✓ |unit| connectors/src/mapping.test.ts > feed generator > is deterministic and has ten judged hero products 4ms
+ ✓ |unit| common/src/kafka.test.ts > computeLag > sums latest minus committed offsets, counting uncommitted partitions from the low watermark 2ms
+
+ Test Files  4 passed (4)
+      Tests  6 passed (6)
+   Start at  12:51:02
+   Duration  1.72s (transform 1.51s, setup 0ms, collect 2.59s, tests 117ms, environment 2ms, prepare 764ms)
+
+JUNIT report written to /out/vitest-junit.xml

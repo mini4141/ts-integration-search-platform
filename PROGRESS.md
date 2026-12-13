@@ -25,8 +25,8 @@ Cloud window start: _not started_
 - [x] MongoDB
 - [x] gRPC
 - [x] Python worker
-- [ ] Kubernetes, Helm
-- [ ] GitOps with ArgoCD
+- [x] Kubernetes, Helm
+- [x] GitOps with ArgoCD
 - [ ] Terraform on AWS
 - [x] OpenTelemetry, Prometheus, Grafana, alerting
 - [x] On-call practice and runbooks, CI/CD, image scanning
@@ -35,7 +35,7 @@ Cloud window start: _not started_
 
 - [x] `tests/`: Vitest, pytest, integration, relevance
 - [x] `logs/`: Kafka lag, ES query, recall, drill
-- [ ] `screenshots/01-argocd.png`, `02-grafana.png`
+- [x] `screenshots/01-argocd.png`, `02-grafana.png`
 - [x] `scripts/test-all.sh` green
 - [x] CI green on `main`
 

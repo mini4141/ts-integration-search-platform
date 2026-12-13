@@ -1,0 +1,54 @@
+# 2026-12-13T13:40:16Z on-call drill (k8s): alert IndexerLagNotDraining, runbook runbooks/indexer-lag.md
++  1s  indexer_lag=0  alert=inactive  pages=[]
+
++  2s  1. failure: stop the indexer
+deployment.apps/indexer scaled
++  3s  2. traffic: run connector partner-b (5,000 records)
+   run e2ba5a28-28b5-4c8e-ae23-3761af741abf
++  4s  3. wait for the alert to fire and page on-call
++  5s  indexer_lag=1144  alert=inactive  pages=[]
++ 13s  indexer_lag=5000  alert=inactive  pages=[]
++ 21s  indexer_lag=5000  alert=inactive  pages=[]
++ 28s  indexer_lag=5000  alert=inactive  pages=[]
++ 34s  indexer_lag=5000  alert=inactive  pages=[]
++ 41s  indexer_lag=5000  alert=inactive  pages=[]
++ 48s  indexer_lag=5000  alert=inactive  pages=[]
++ 55s  indexer_lag=5000  alert=pending  pages=[]
++ 61s  indexer_lag=5000  alert=pending  pages=[]
++ 68s  indexer_lag=5000  alert=pending  pages=[]
++ 75s  indexer_lag=5000  alert=pending  pages=[]
++ 82s  indexer_lag=5000  alert=firing  pages=[]
++ 89s  indexer_lag=5000  alert=firing  pages=[firing:IndexerLagNotDraining]
+
+# page received by the mock pager
+{
+ "received_at": "2026-12-13T13:41:40.435Z",
+ "status": "firing",
+ "alerts": [
+  {
+   "alertname": "IndexerLagNotDraining",
+   "severity": "page",
+   "summary": "Indexer lag is 5000 records and not draining",
+   "runbook": "runbooks/indexer-lag.md"
+  }
+ ]
+}
+
++ 91s  4. runbook step 3: restore the indexer
+Name:               argocd/tsis
+Namespace:          tsis
+Sync Status:        OutOfSync from 03b71095f62b3890ce0e81020cf4b1eef1b70a55
+Health Status:      Healthy
+apps   Deployment      tsis       indexer         OutOfSync  Healthy        deployment.apps/indexer created
+2026-12-13T13:41:51+00:00   apps  Deployment        tsis               indexer  OutOfSync  Healthy              
+2026-12-13T13:41:52+00:00   apps  Deployment        tsis               indexer  OutOfSync  Healthy              deployment.apps/indexer configured
+2026-12-13T13:41:52+00:00   apps  Deployment        tsis               indexer    Synced  Progressing              deployment.apps/indexer configured
+Phase:              Succeeded
+Message:            successfully synced (all tasks run)
+Waiting for deployment "indexer" rollout to finish: 0 of 1 updated replicas are available...
+deployment "indexer" successfully rolled out
++107s  5. verify: lag drains and the alert resolves
++107s  indexer_lag=0  alert=inactive  pages=[firing:IndexerLagNotDraining]
++115s  indexer_lag=0  alert=inactive  pages=[firing:IndexerLagNotDraining resolved:IndexerLagNotDraining]
+
++119s  drill passed: alert fired, on-call paged, indexer restored by the runbook, lag 0, alert resolved

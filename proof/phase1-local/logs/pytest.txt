@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 4 items
+
+tests/test_enrich.py::test_enrich_normalises_and_adds_category_and_score PASSED [ 25%]
+tests/test_enrich.py::test_category_falls_back_to_the_partner_hint PASSED [ 50%]
+tests/test_enrich.py::test_price_in_cents_and_popularity_scale PASSED    [ 75%]
+tests/test_worker_kafka.py::test_worker_enriches_raw_records PASSED      [100%]
+
+=============================== warnings summary ===============================
+tests/test_worker_kafka.py::test_worker_enriches_raw_records
+  /app/tests/test_worker_kafka.py:38: DeprecationWarning: The wait_for_logs function with string or callable predicates is deprecated and will be removed in a future version. Use structured wait strategies instead: container.waiting_for(LogMessageWaitStrategy('ready')) or container.waiting_for(LogMessageWaitStrategy(re.compile(r'pattern')))
+    wait_for_logs(kafka, "Kafka Server started", timeout=120)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+------------------ generated xml file: /out/pytest-junit.xml -------------------
+======================== 4 passed, 1 warning in 20.73s =========================
