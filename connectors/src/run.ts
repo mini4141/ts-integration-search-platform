@@ -15,6 +15,12 @@ const runsTotal = new client.Counter({ name: 'connector_runs_total', help: 'Conn
 
 const BATCH = 500;
 
+// Series start at 0 when a connector is known, so increase() over a window counts its first run too.
+export function initPartnerMetrics(partner: string): void {
+  published.labels(partner).inc(0);
+  for (const status of ['published', 'failed']) runsTotal.labels(partner, status).inc(0);
+}
+
 export interface Deps { db: Db; producer: Producer; s3: S3Client }
 
 // Starts a run and returns it at once; publishing continues in the background.

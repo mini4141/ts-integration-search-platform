@@ -7,7 +7,7 @@ import { ensureTopics, groupLag, kafka, PIPELINE_GROUPS, type Lag } from '../../
 import { log } from '../../common/src/log.js';
 import { connectMongo, connectors, runs, type Connector } from '../../common/src/mongo.js';
 import { s3Client } from './source.js';
-import { startRun } from './run.js';
+import { initPartnerMetrics, startRun } from './run.js';
 
 const { client: mongo, db } = await connectMongo();
 await connectors(db).createIndex({ partner: 1 });
@@ -19,6 +19,7 @@ await ensureTopics(admin);
 const producer = k.producer({ allowAutoTopicCreation: false });
 await producer.connect();
 const s3 = s3Client();
+for (const c of await connectors(db).find().toArray()) initPartnerMetrics(c.partner);
 
 let lastLag: Lag[] = [];
 new client.Gauge({
@@ -42,6 +43,7 @@ app.put<{ Params: { partner: string }; Body: Omit<Connector, '_id' | 'partner'> 
   const { partner } = req.params;
   const doc = { partner, schedule: req.body.schedule ?? 'manual', source: { ...req.body.source, bucket: req.body.source.bucket || env.feedBucket }, mapping: req.body.mapping };
   await connectors(db).updateOne({ _id: partner }, { $set: doc }, { upsert: true });
+  initPartnerMetrics(partner);
   return { _id: partner, ...doc };
 });
 
