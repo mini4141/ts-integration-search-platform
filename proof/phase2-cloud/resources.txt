@@ -1,0 +1,149 @@
+# 2026-12-13T14:25:36Z resources created by Terraform (infra/), region ap-southeast-2
+data.aws_availability_zones.available
+aws_docdb_cluster.main
+aws_docdb_cluster_instance.main
+aws_docdb_subnet_group.main
+aws_ecr_repository.images["node"]
+aws_ecr_repository.images["worker"]
+aws_eks_addon.after_nodes["coredns"]
+aws_eks_addon.after_nodes["kube-proxy"]
+aws_eks_addon.vpc_cni
+aws_eks_cluster.main
+aws_eks_node_group.main
+aws_iam_openid_connect_provider.eks
+aws_iam_role.app
+aws_iam_role.cluster
+aws_iam_role.node
+aws_iam_role_policy.app
+aws_iam_role_policy_attachment.cluster
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]
+aws_internet_gateway.main
+aws_launch_template.node
+aws_route_table.public
+aws_route_table_association.public[0]
+aws_route_table_association.public[1]
+aws_s3_bucket.feeds
+aws_s3_bucket_lifecycle_configuration.feeds
+aws_s3_bucket_public_access_block.feeds
+aws_secretsmanager_secret.mongodb_uri
+aws_secretsmanager_secret_version.mongodb_uri
+aws_security_group.docdb
+aws_subnet.public[0]
+aws_subnet.public[1]
+aws_vpc.main
+random_id.bucket
+random_password.docdb
+
+# EKS cluster and node group
+---------------------------------------------------------
+|                    DescribeCluster                    |
++---------------------------------+---------+-----------+
+|              name               | status  |  version  |
++---------------------------------+---------+-----------+
+|  ts-integration-search-platform |  ACTIVE |  1.35     |
++---------------------------------+---------+-----------+
+--------------------
+| DescribeNodegroup|
++-------+----------+
+| size  | status   |
++-------+----------+
+|  1    |  ACTIVE  |
++-------+----------+
+||  instanceTypes ||
+|+----------------+|
+||  t3.large      ||
+|+----------------+|
+
+# Amazon DocumentDB (MongoDB compatible): one instance, TLS, private to the VPC
+-------------------------------------
+|        DescribeDBClusters         |
++---------------------+-------------+
+|  backupDays         |  1          |
+|  deletionProtection |  False      |
+|  encrypted          |  False      |
+|  engine             |  docdb      |
+|  status             |  available  |
+|  version            |  5.0.0      |
++---------------------+-------------+
+ts-integration-search-platform-1	db.t3.medium	available	False
+docdb ingress: 27017	10.61.0.0/16
+
+# Secrets Manager: the DocumentDB URI (value not shown)
+-----------------------------------------------------------------------------
+|                              DescribeSecret                               |
++-------------+-------------------------------------------------------------+
+|  description|  DocumentDB connection URI for the connectors and indexer   |
+|  name       |  ts-integration-search-platform/mongodb-uri                 |
++-------------+-------------------------------------------------------------+
+
+# ECR images (scan on push)
+ts-integration-search-platform/node	None	1738	None
+ts-integration-search-platform/node	None	109496718	None
+ts-integration-search-platform/node	None	109415017	None
+ts-integration-search-platform/node	None	1736	None
+ts-integration-search-platform/node	58c4d7f	109415017	None
+ts-integration-search-platform/node	b5cbf55	109496718	None
+ts-integration-search-platform/worker	None	1601	None
+ts-integration-search-platform/worker	None	70259728	None
+ts-integration-search-platform/worker	None	1599	None
+ts-integration-search-platform/worker	None	70259805	None
+ts-integration-search-platform/worker	58c4d7f	70259728	None
+ts-integration-search-platform/worker	b5cbf55	70259805	None
+
+# S3 feed bucket and the IRSA role
+2026-12-13 21:24:29    3963547 partner-a.jsonl
+2026-12-13 21:24:31     315597 partner-b.csv
+{
+    "StringEquals": {
+        "oidc.eks.ap-southeast-2.amazonaws.com/id/703162F037B5C026B75AFC93D81896E6:aud": "sts.amazonaws.com",
+        "oidc.eks.ap-southeast-2.amazonaws.com/id/703162F037B5C026B75AFC93D81896E6:sub": "system:serviceaccount:tsis:tsis-app"
+    }
+}
+s3:GetObject
+s3:ListBucket
+secretsmanager:GetSecretValue
+
+# public load balancer (classic, created by the search Service: REST on 80, gRPC on 50051)
+a36b1fd5317f54ae1a67d30961509042	internet-facing	50051,80
+
+# no NAT gateway
+NAT gateways: 0
+
+# Kubernetes
+NAME                                            STATUS   ROLES    AGE   VERSION                INTERNAL-IP   EXTERNAL-IP      OS-IMAGE                        KERNEL-VERSION                     CONTAINER-RUNTIME
+ip-10-61-28-1.ap-southeast-2.compute.internal   Ready    <none>   26m   v1.35.11-eks-ea69a9e   10.61.28.1    16.179.149.176   Amazon Linux 2023.12.20261209   6.12.120-145.218.amzn2023.x86_64   containerd://2.3.7+unknown
+NAME                   SYNC STATUS   HEALTH STATUS
+grafana                Synced        Healthy
+observability-config   Synced        Healthy
+prometheus             Synced        Healthy
+root                   Synced        Healthy
+tsis                   OutOfSync     Healthy
+NAMESPACE     NAME                                                READY   STATUS    RESTARTS   AGE    IP             NODE                                            NOMINATED NODE   READINESS GATES
+argocd        argocd-application-controller-0                     1/1     Running   0          21m    10.61.27.247   ip-10-61-28-1.ap-southeast-2.compute.internal   <none>           <none>
+argocd        argocd-applicationset-controller-5d585b455c-thrkd   1/1     Running   0          21m    10.61.27.245   ip-10-61-28-1.ap-southeast-2.compute.internal   <none>           <none>
+argocd        argocd-redis-7555dbb689-d7kg5                       1/1     Running   0          21m    10.61.27.241   ip-10-61-28-1.ap-southeast-2.compute.internal   <none>           <none>
+argocd        argocd-repo-server-6b7bb97f9c-nbssg                 1/1     Running   0          21m    10.61.27.244   ip-10-61-28-1.ap-southeast-2.compute.internal   <none>           <none>
+argocd        argocd-server-5c4fd67bd-xgn5v                       1/1     Running   0          21m    10.61.27.246   ip-10-61-28-1.ap-southeast-2.compute.internal   <none>           <none>
+monitoring    grafana-6ff66fd688-p8qzx                            2/2     Running   0          10m    10.61.22.208   ip-10-61-28-1.ap-southeast-2.compute.internal   <none>           <none>
+monitoring    prometheus-alertmanager-0                           2/2     Running   0          21m    10.61.29.80    ip-10-61-28-1.ap-southeast-2.compute.internal   <none>           <none>
+monitoring    prometheus-server-6df98f8478-grxfb                  2/2     Running   0          21m    10.61.27.254   ip-10-61-28-1.ap-southeast-2.compute.internal   <none>           <none>
+tsis          connectors-96677767c-ctrj4                          1/1     Running   0          3m8s   10.61.27.253   ip-10-61-28-1.ap-southeast-2.compute.internal   <none>           <none>
+tsis          elasticsearch-67678f89df-x4h6x                      1/1     Running   0          21m    10.61.27.251   ip-10-61-28-1.ap-southeast-2.compute.internal   <none>           <none>
+tsis          kafka-65f4ddcc6b-6s9q7                              1/1     Running   0          21m    10.61.27.248   ip-10-61-28-1.ap-southeast-2.compute.internal   <none>           <none>
+tsis          otel-collector-7978cbdc4-stfdb                      1/1     Running   0          21m    10.61.27.252   ip-10-61-28-1.ap-southeast-2.compute.internal   <none>           <none>
+tsis          search-98b7c67d-xcw5p                               1/1     Running   0          10m    10.61.29.83    ip-10-61-28-1.ap-southeast-2.compute.internal   <none>           <none>
+tsis          worker-55cc69c65c-vstkw                             1/1     Running   0          10m    10.61.29.81    ip-10-61-28-1.ap-southeast-2.compute.internal   <none>           <none>
+NAME     TYPE           CLUSTER-IP      EXTERNAL-IP                                                                    PORT(S)                        AGE
+search   LoadBalancer   172.20.75.142   a36b1fd5317f54ae1a67d30961509042-1811555320.ap-southeast-2.elb.amazonaws.com   80:30927/TCP,50051:32548/TCP   21m
+
+# images come from ECR; the services carry no AWS keys (IRSA web identity)
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/ts-integration-search-platform/node:b5cbf55
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/ts-integration-search-platform/worker:b5cbf55
+apache/kafka:3.9.0
+docker.elastic.co/elasticsearch/elasticsearch:8.19.8
+otel/opentelemetry-collector-contrib:0.116.1
+MONGODB_SECRET_ID
+AWS_ROLE_ARN
+AWS_WEB_IDENTITY_TOKEN_FILE

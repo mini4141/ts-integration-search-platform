@@ -10,7 +10,9 @@ case "${UPLOAD:-compose}" in
     for f in partner-a.jsonl partner-b.csv; do
       docker compose run --rm --no-deps -T -v "$(winpath "$ROOT/feeds"):/feeds:ro" connectors node dist/connectors/src/upload-feed.js "/feeds/$f" "$f"
     done ;;
-  aws) for f in partner-a.jsonl partner-b.csv; do aws s3 cp --only-show-errors "feeds/$f" "s3://$FEED_BUCKET/$f"; echo "uploaded $f to s3://<feed-bucket>/$f"; done ;;
+  aws) # the bucket comes from the deploy's outputs, not from .env (which names the local bucket)
+    bucket="$(grep '^FEED_BUCKET=' .local/cloud.env | cut -d= -f2 | tr -d '\r')"
+    for f in partner-a.jsonl partner-b.csv; do aws s3 cp --only-show-errors "feeds/$f" "s3://$bucket/$f"; echo "uploaded $f to s3://<feed-bucket>/$f"; done ;;
   none) ;;
 esac
 put() { curl -sf -X PUT "$URL/connectors/$1" -H 'content-type: application/json' -d "$2" >/dev/null && echo "connector $1 registered"; }

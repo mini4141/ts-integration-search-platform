@@ -1,0 +1,7 @@
+# 2026-12-13T14:25:40.472Z database "tsis", server version 5.0.0, replica set rs0, host <cluster>.c7uuag6y6eil.ap-southeast-2.docdb.amazonaws.com:27017
+# connectors (2)
+partner-a  schedule=hourly  source=s3://<feed-bucket>/partner-a.jsonl (jsonl) mapping={"sku":"sku","title":"name","brand":"brand","description":"desc","price_cents":"price_cents","rating":"stars","reviews":"review_count","category_hint":"dept"}
+partner-b  schedule=daily   source=s3://<feed-bucket>/partner-b.csv (csv) mapping={"sku":"product_id","title":"title","brand":"maker","price":"price","rating":"rating","reviews":"reviews","category_hint":"category_hint"}
+# latest 6 runs of 1
+started_at                partner    status      count  indexed  publish_s  searchable_s
+2026-12-13T14:24:50.899Z  partner-a  complete    20000    20000       10.4          17.3

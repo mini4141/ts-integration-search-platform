@@ -1,0 +1,1367 @@
+[14:30:13] ArgoCD applications (root first, so it cannot recreate the others)
+application.argoproj.io "root" deleted from argocd namespace
+application.argoproj.io "grafana" deleted from argocd namespace
+application.argoproj.io "observability-config" deleted from argocd namespace
+application.argoproj.io "prometheus" deleted from argocd namespace
+application.argoproj.io "tsis" deleted from argocd namespace
+[14:30:21] namespaces with the LoadBalancer service and the workloads
+namespace "tsis" deleted
+namespace "monitoring" deleted
+These resources were kept due to the resource policy:
+[CustomResourceDefinition] applications.argoproj.io
+[CustomResourceDefinition] applicationsets.argoproj.io
+[CustomResourceDefinition] appprojects.argoproj.io
+
+release "argocd" uninstalled
+[14:31:16] wait for load balancers in the VPC to go
+[14:31:24] terraform destroy (ECR and S3 are force-deletable, the secret has no recovery window)
+random_id.bucket: Refreshing state... [id=pP80]
+random_password.docdb: Refreshing state... [id=none]
+data.aws_availability_zones.available: Reading...
+aws_secretsmanager_secret.mongodb_uri: Refreshing state... [id=arn:aws:secretsmanager:ap-southeast-2:<account-id>:secret:ts-integration-search-platform/mongodb-uri-Mrt9wr]
+aws_vpc.main: Refreshing state... [id=vpc-0723df1a8d6fbe5b5]
+aws_iam_role.node: Refreshing state... [id=ts-integration-search-platform-node]
+aws_ecr_repository.images["node"]: Refreshing state... [id=ts-integration-search-platform/node]
+aws_ecr_repository.images["worker"]: Refreshing state... [id=ts-integration-search-platform/worker]
+aws_iam_role.cluster: Refreshing state... [id=ts-integration-search-platform-cluster]
+aws_s3_bucket.feeds: Refreshing state... [id=ts-integration-search-platform-feeds-a4ff34]
+aws_launch_template.node: Refreshing state... [id=lt-067ffb95f6851d65b]
+data.aws_availability_zones.available: Read complete after 1s [id=ap-southeast-2]
+aws_iam_role_policy_attachment.cluster: Refreshing state... [id=ts-integration-search-platform-cluster/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Refreshing state... [id=ts-integration-search-platform-node/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Refreshing state... [id=ts-integration-search-platform-node/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Refreshing state... [id=ts-integration-search-platform-node/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy]
+aws_internet_gateway.main: Refreshing state... [id=igw-0d3cf6fbeb3507790]
+aws_subnet.public[1]: Refreshing state... [id=subnet-04ac0a69a8650facd]
+aws_subnet.public[0]: Refreshing state... [id=subnet-0f4e2e77ba5ce5b92]
+aws_security_group.docdb: Refreshing state... [id=sg-0f69748bb29105f35]
+aws_route_table.public: Refreshing state... [id=rtb-081bb4629f971c792]
+aws_docdb_subnet_group.main: Refreshing state... [id=ts-integration-search-platform]
+aws_eks_cluster.main: Refreshing state... [id=ts-integration-search-platform]
+aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0a6971e9da5b92395]
+aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-030c51f1402e36bd9]
+aws_iam_openid_connect_provider.eks: Refreshing state... [id=arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/703162F037B5C026B75AFC93D81896E6]
+aws_eks_addon.vpc_cni: Refreshing state... [id=ts-integration-search-platform:vpc-cni]
+aws_iam_role.app: Refreshing state... [id=ts-integration-search-platform-app]
+aws_eks_node_group.main: Refreshing state... [id=ts-integration-search-platform:default]
+aws_docdb_cluster.main: Refreshing state... [id=ts-integration-search-platform]
+aws_eks_addon.after_nodes["kube-proxy"]: Refreshing state... [id=ts-integration-search-platform:kube-proxy]
+aws_eks_addon.after_nodes["coredns"]: Refreshing state... [id=ts-integration-search-platform:coredns]
+aws_s3_bucket_public_access_block.feeds: Refreshing state... [id=ts-integration-search-platform-feeds-a4ff34]
+aws_s3_bucket_lifecycle_configuration.feeds: Refreshing state... [id=ts-integration-search-platform-feeds-a4ff34]
+aws_secretsmanager_secret_version.mongodb_uri: Refreshing state... [id=arn:aws:secretsmanager:ap-southeast-2:<account-id>:secret:ts-integration-search-platform/mongodb-uri-Mrt9wr|terraform-xQdyODf6QIkei7ZJjMd4xAUzJJ]
+aws_docdb_cluster_instance.main: Refreshing state... [id=ts-integration-search-platform-1]
+aws_iam_role_policy.app: Refreshing state... [id=ts-integration-search-platform-app:feeds-and-secret]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_docdb_cluster.main will be destroyed
+  - resource "aws_docdb_cluster" "main" {
+      - apply_immediately               = true -> null
+      - arn                             = "arn:aws:rds:ap-southeast-2:<account-id>:cluster:ts-integration-search-platform" -> null
+      - availability_zones              = [
+          - "ap-southeast-2a",
+          - "ap-southeast-2b",
+          - "ap-southeast-2c",
+        ] -> null
+      - backup_retention_period         = 1 -> null
+      - cluster_identifier              = "ts-integration-search-platform" -> null
+      - cluster_members                 = [
+          - "ts-integration-search-platform-1",
+        ] -> null
+      - cluster_resource_id             = "cluster-YSLLSQ4PYWNM5PZLSMO3PT6O4Q" -> null
+      - db_cluster_parameter_group_name = "default.docdb5.0" -> null
+      - db_subnet_group_name            = "ts-integration-search-platform" -> null
+      - deletion_protection             = false -> null
+      - enabled_cloudwatch_logs_exports = [] -> null
+      - endpoint                        = "ts-integration-search-platform.cluster-c7uuag6y6eil.ap-southeast-2.docdb.amazonaws.com" -> null
+      - engine                          = "docdb" -> null
+      - engine_version                  = "5.0.0" -> null
+      - hosted_zone_id                  = "Z3LU0ANZ9V0FY6" -> null
+      - id                              = "ts-integration-search-platform" -> null
+      - master_password                 = (sensitive value) -> null
+      - master_password_wo              = (write-only attribute) -> null
+      - master_user_secret              = [] -> null
+      - master_username                 = "tsis" -> null
+      - network_type                    = "IPV4" -> null
+      - port                            = 27017 -> null
+      - preferred_backup_window         = "18:40-19:10" -> null
+      - preferred_maintenance_window    = "mon:15:12-mon:15:42" -> null
+      - reader_endpoint                 = "ts-integration-search-platform.cluster-ro-c7uuag6y6eil.ap-southeast-2.docdb.amazonaws.com" -> null
+      - region                          = "ap-southeast-2" -> null
+      - skip_final_snapshot             = true -> null
+      - storage_encrypted               = false -> null
+      - tags                            = {} -> null
+      - tags_all                        = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+      - vpc_security_group_ids          = [
+          - "sg-0f69748bb29105f35",
+        ] -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_docdb_cluster_instance.main will be destroyed
+  - resource "aws_docdb_cluster_instance" "main" {
+      - apply_immediately            = true -> null
+      - arn                          = "arn:aws:rds:ap-southeast-2:<account-id>:db:ts-integration-search-platform-1" -> null
+      - auto_minor_version_upgrade   = true -> null
+      - availability_zone            = "ap-southeast-2a" -> null
+      - ca_cert_identifier           = "rds-ca-rsa2048-g1" -> null
+      - cluster_identifier           = "ts-integration-search-platform" -> null
+      - copy_tags_to_snapshot        = false -> null
+      - db_subnet_group_name         = "ts-integration-search-platform" -> null
+      - dbi_resource_id              = "db-ZEOHDT6XLJ7EJV5F5BN7437RTE" -> null
+      - endpoint                     = "ts-integration-search-platform-1.c7uuag6y6eil.ap-southeast-2.docdb.amazonaws.com" -> null
+      - engine                       = "docdb" -> null
+      - engine_version               = "5.0.0" -> null
+      - id                           = "ts-integration-search-platform-1" -> null
+      - identifier                   = "ts-integration-search-platform-1" -> null
+      - instance_class               = "db.t3.medium" -> null
+      - port                         = 27017 -> null
+      - preferred_backup_window      = "18:40-19:10" -> null
+      - preferred_maintenance_window = "tue:14:44-tue:15:14" -> null
+      - promotion_tier               = 0 -> null
+      - publicly_accessible          = false -> null
+      - region                       = "ap-southeast-2" -> null
+      - storage_encrypted            = false -> null
+      - tags                         = {} -> null
+      - tags_all                     = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+      - writer                       = true -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_docdb_subnet_group.main will be destroyed
+  - resource "aws_docdb_subnet_group" "main" {
+      - arn                     = "arn:aws:rds:ap-southeast-2:<account-id>:subgrp:ts-integration-search-platform" -> null
+      - description             = "Managed by Terraform" -> null
+      - id                      = "ts-integration-search-platform" -> null
+      - name                    = "ts-integration-search-platform" -> null
+      - region                  = "ap-southeast-2" -> null
+      - subnet_ids              = [
+          - "subnet-04ac0a69a8650facd",
+          - "subnet-0f4e2e77ba5ce5b92",
+        ] -> null
+      - supported_network_types = [
+          - "IPV4",
+        ] -> null
+      - tags                    = {} -> null
+      - tags_all                = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_ecr_repository.images["node"] will be destroyed
+  - resource "aws_ecr_repository" "images" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<account-id>:repository/ts-integration-search-platform/node" -> null
+      - force_delete         = true -> null
+      - id                   = "ts-integration-search-platform/node" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "ts-integration-search-platform/node" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<account-id>" -> null
+      - repository_url       = "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/ts-integration-search-platform/node" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_ecr_repository.images["worker"] will be destroyed
+  - resource "aws_ecr_repository" "images" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<account-id>:repository/ts-integration-search-platform/worker" -> null
+      - force_delete         = true -> null
+      - id                   = "ts-integration-search-platform/worker" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "ts-integration-search-platform/worker" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<account-id>" -> null
+      - repository_url       = "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/ts-integration-search-platform/worker" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_eks_addon.after_nodes["coredns"] will be destroyed
+  - resource "aws_eks_addon" "after_nodes" {
+      - addon_name                  = "coredns" -> null
+      - addon_version               = "v1.13.2-eksbuild.82" -> null
+      - arn                         = "arn:aws:eks:ap-southeast-2:<account-id>:addon/ts-integration-search-platform/coredns/92d137da-4f04-fec2-50c5-d86c944722b4" -> null
+      - cluster_name                = "ts-integration-search-platform" -> null
+      - created_at                  = "2026-12-13T14:00:37Z" -> null
+      - id                          = "ts-integration-search-platform:coredns" -> null
+      - modified_at                 = "2026-12-13T14:00:49Z" -> null
+      - region                      = "ap-southeast-2" -> null
+      - resolve_conflicts_on_create = "OVERWRITE" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+        # (2 unchanged attributes hidden)
+
+      - namespace_config {
+          - namespace = "kube-system" -> null
+        }
+    }
+
+  # aws_eks_addon.after_nodes["kube-proxy"] will be destroyed
+  - resource "aws_eks_addon" "after_nodes" {
+      - addon_name                  = "kube-proxy" -> null
+      - addon_version               = "v1.35.3-eksbuild.75" -> null
+      - arn                         = "arn:aws:eks:ap-southeast-2:<account-id>:addon/ts-integration-search-platform/kube-proxy/2cd137da-4f07-892a-b3f9-3af66199afb7" -> null
+      - cluster_name                = "ts-integration-search-platform" -> null
+      - created_at                  = "2026-12-13T14:00:37Z" -> null
+      - id                          = "ts-integration-search-platform:kube-proxy" -> null
+      - modified_at                 = "2026-12-13T14:00:53Z" -> null
+      - region                      = "ap-southeast-2" -> null
+      - resolve_conflicts_on_create = "OVERWRITE" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+        # (2 unchanged attributes hidden)
+
+      - namespace_config {
+          - namespace = "kube-system" -> null
+        }
+    }
+
+  # aws_eks_addon.vpc_cni will be destroyed
+  - resource "aws_eks_addon" "vpc_cni" {
+      - addon_name                  = "vpc-cni" -> null
+      - addon_version               = "v1.23.3-eksbuild.2" -> null
+      - arn                         = "arn:aws:eks:ap-southeast-2:<account-id>:addon/ts-integration-search-platform/vpc-cni/cad137d9-3fa3-8697-2931-3c518364ba61" -> null
+      - cluster_name                = "ts-integration-search-platform" -> null
+      - configuration_values        = jsonencode(
+            {
+              - env = {
+                  - ENABLE_PREFIX_DELEGATION = "true"
+                  - WARM_PREFIX_TARGET       = "1"
+                }
+            }
+        ) -> null
+      - created_at                  = "2026-12-13T13:58:18Z" -> null
+      - id                          = "ts-integration-search-platform:vpc-cni" -> null
+      - modified_at                 = "2026-12-13T13:58:45Z" -> null
+      - region                      = "ap-southeast-2" -> null
+      - resolve_conflicts_on_create = "OVERWRITE" -> null
+      - resolve_conflicts_on_update = "OVERWRITE" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+        # (1 unchanged attribute hidden)
+
+      - namespace_config {
+          - namespace = "kube-system" -> null
+        }
+    }
+
+  # aws_eks_cluster.main will be destroyed
+  - resource "aws_eks_cluster" "main" {
+      - arn                           = "arn:aws:eks:ap-southeast-2:<account-id>:cluster/ts-integration-search-platform" -> null
+      - bootstrap_self_managed_addons = true -> null
+      - certificate_authority         = [
+          - {
+              - data = "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURNVENDQWhtZ0F3SUJBZ0lRYjkyczl3TDBGNnA4dzhXbWlETkRxVEFOQmdrcWhraUc5dzBCQVFzRkFEQW4KTVJBd0RnWURWUVFLRXdkQlYxTWdSVXRUTVJNd0VRWURWUVFERXdwcmRXSmxjbTVsZEdWek1CNFhEVEkyTVRJeApNekV6TlRBd00xb1hEVE14TVRJeE1qRXpOVEF3TTFvd0p6RVFNQTRHQTFVRUNoTUhRVmRUSUVWTFV6RVRNQkVHCkExVUVBeE1LYTNWaVpYSnVaWFJsY3pDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUIKQUwrUkpUNGd3OWI2aXY4cXY4WUk2dS9CU0RVWm5aMUVlQUorYVhtb0lDYzBoYWJXVVpKeG1FcktYTXpCUExVZApxdE84YTVCTCtkVVJFWlNQZHBUZ0FqMFZMUEdudDRzdnQwR1dtZHhpUHhVVkh5S3A2c29JbE9VS1hlUSsvMkxGCklRVjRLb1p0emNsemUrYzJSSVZkdm9TdzBocTFEaDdkU3B3NTllMTdQcThJdG41TURhdHJTRXZOdlJwSXRZdWwKK0NqMG1QQ1pMT0VJRlYzd3dXbXAxT1RGbnBtczIycnNONVdscjBsb0tQOThueE85b3VKUi9sVExJbk1jM3JqSApkcWUvYTdLRmVpeEFiRUl6Z0tZaTNpT3RuOEtsRkxNdm1mUG9pVy92RC9ZWTMwdVZaN2lRaUpnSHRGeTJHajVBCjh0bWNSeERRcm9EM3lwME42SC91RW9FQ0F3RUFBYU5aTUZjd0RnWURWUjBQQVFIL0JBUURBZ0trTUE4R0ExVWQKRXdFQi93UUZNQU1CQWY4d0hRWURWUjBPQkJZRUZObENadFFGOGpBV2xac2o1K2I1NE5MelkreUFNQlVHQTFVZApFUVFPTUF5Q0NtdDFZbVZ5Ym1WMFpYTXdEUVlKS29aSWh2Y05BUUVMQlFBRGdnRUJBQkxLMGNuU0g5MStWWmorCjlGNFVObGQwUkd4SUdIczU2UFdVOXBoWEZpVCtmT0M1Ty81SU9FQUxUUnllZXlsVmFRZHdZVnF2c3BUNGE0MEUKclA4WW9hL0g3K0hIUmxpUFd3bkgyTTJramJTV0ZnbGNSNUpHOHpHMFlublVPZHpzUDNLcEY2K2dwWEFKMTkvMQpQNXBRY3o0aTBPN3VQeWR6eUxTbmtCenRTU0FyV0FHSmczVEZRdDRRMmJPN0UwcWRiaGdpcFV6RmdQV3hPbTU0CmRqanpMOWlQTjQ3aUkxUnZtQkwvZktPaVF0V3RtQ3hNUHZzbkVST0kzaWFrRnlMbC9iNTQ1L3BqQ1JDUG9rK2kKV2JqQXptUlFTL2pKRDB6OVBjaWdUcmVTcmUwWWtYNGdQd2RpWWVHajJBelByMFE2SmRrYXZQamcwbVliZzNVTwp3L0s3UDVBPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+            },
+        ] -> null
+      - created_at                    = "2026-12-13T13:49:55Z" -> null
+      - deletion_protection           = false -> null
+      - enabled_cluster_log_types     = [] -> null
+      - endpoint                      = "https://703162F037B5C026B75AFC93D81896E6.gr7.ap-southeast-2.eks.amazonaws.com" -> null
+      - id                            = "ts-integration-search-platform" -> null
+      - identity                      = [
+          - {
+              - oidc = [
+                  - {
+                      - issuer = "https://oidc.eks.ap-southeast-2.amazonaws.com/id/703162F037B5C026B75AFC93D81896E6"
+                    },
+                ]
+            },
+        ] -> null
+      - name                          = "ts-integration-search-platform" -> null
+      - platform_version              = "eks.29" -> null
+      - region                        = "ap-southeast-2" -> null
+      - role_arn                      = "arn:aws:iam::<account-id>:role/ts-integration-search-platform-cluster" -> null
+      - status                        = "ACTIVE" -> null
+      - tags                          = {} -> null
+      - tags_all                      = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+      - version                       = "1.35" -> null
+
+      - access_config {
+          - authentication_mode                         = "API" -> null
+          - bootstrap_cluster_creator_admin_permissions = true -> null
+        }
+
+      - compute_config {
+          - enabled       = false -> null
+          - node_pools    = [] -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - control_plane_scaling_config {
+          - tier = "standard" -> null
+        }
+
+      - kube_api_server_config {
+          - event_ttl = "60m" -> null
+
+          - service_node_port_range {
+              - max_port = 32767 -> null
+              - min_port = 30000 -> null
+            }
+        }
+
+      - kube_controller_manager_config {
+          - horizontal_pod_autoscaler_controller_config {
+              - horizontal_pod_autoscaler_sync_period = "15s" -> null
+            }
+          - pod_gc_controller_config {
+              - terminated_pod_gc_threshold = 12500 -> null
+            }
+        }
+
+      - kube_scheduler_config {
+          - node_resources_fit {
+              - scoring_strategy {
+                  - type = "LeastAllocated" -> null
+
+                  - resource {
+                      - name   = "cpu" -> null
+                      - weight = 1 -> null
+                    }
+                  - resource {
+                      - name   = "memory" -> null
+                      - weight = 1 -> null
+                    }
+                }
+            }
+        }
+
+      - kubernetes_network_config {
+          - ip_family         = "ipv4" -> null
+          - service_ipv4_cidr = "172.20.0.0/16" -> null
+            # (1 unchanged attribute hidden)
+
+          - elastic_load_balancing {
+              - enabled = false -> null
+            }
+        }
+
+      - storage_config {
+          - block_storage {
+              - enabled = false -> null
+            }
+        }
+
+      - upgrade_policy {
+          - support_type = "EXTENDED" -> null
+        }
+
+      - vpc_config {
+          - cluster_security_group_id = "sg-0512c44e61599f7e1" -> null
+          - control_plane_egress_mode = "AWS_MANAGED" -> null
+          - endpoint_private_access   = true -> null
+          - endpoint_public_access    = true -> null
+          - public_access_cidrs       = [
+              - "0.0.0.0/0",
+            ] -> null
+          - security_group_ids        = [] -> null
+          - subnet_ids                = [
+              - "subnet-04ac0a69a8650facd",
+              - "subnet-0f4e2e77ba5ce5b92",
+            ] -> null
+          - vpc_id                    = "vpc-0723df1a8d6fbe5b5" -> null
+        }
+    }
+
+  # aws_eks_node_group.main will be destroyed
+  - resource "aws_eks_node_group" "main" {
+      - ami_type               = "AL2023_x86_64_STANDARD" -> null
+      - arn                    = "arn:aws:eks:ap-southeast-2:<account-id>:nodegroup/ts-integration-search-platform/default/d2d137d9-87cb-818a-1da1-4404944fb316" -> null
+      - capacity_type          = "ON_DEMAND" -> null
+      - cluster_name           = "ts-integration-search-platform" -> null
+      - disk_size              = 0 -> null
+      - id                     = "ts-integration-search-platform:default" -> null
+      - instance_types         = [
+          - "t3.large",
+        ] -> null
+      - labels                 = {} -> null
+      - node_group_name        = "default" -> null
+      - node_role_arn          = "arn:aws:iam::<account-id>:role/ts-integration-search-platform-node" -> null
+      - region                 = "ap-southeast-2" -> null
+      - release_version        = "1.35.11-20261210" -> null
+      - resources              = [
+          - {
+              - autoscaling_groups              = [
+                  - {
+                      - name = "eks-default-d2d137d9-87cb-818a-1da1-4404944fb316"
+                    },
+                ]
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - status                 = "ACTIVE" -> null
+      - subnet_ids             = [
+          - "subnet-04ac0a69a8650facd",
+          - "subnet-0f4e2e77ba5ce5b92",
+        ] -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+      - version                = "1.35" -> null
+        # (1 unchanged attribute hidden)
+
+      - launch_template {
+          - id      = "lt-067ffb95f6851d65b" -> null
+          - name    = "ts-integration-search-platform-node-0dcc327343504c30663b7f8bdb" -> null
+          - version = "1" -> null
+        }
+
+      - scaling_config {
+          - desired_size = 1 -> null
+          - max_size     = 1 -> null
+          - min_size     = 1 -> null
+        }
+
+      - update_config {
+          - max_unavailable            = 1 -> null
+          - max_unavailable_percentage = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_iam_openid_connect_provider.eks will be destroyed
+  - resource "aws_iam_openid_connect_provider" "eks" {
+      - arn             = "arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/703162F037B5C026B75AFC93D81896E6" -> null
+      - client_id_list  = [
+          - "sts.amazonaws.com",
+        ] -> null
+      - id              = "arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/703162F037B5C026B75AFC93D81896E6" -> null
+      - tags            = {} -> null
+      - tags_all        = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+      - thumbprint_list = [
+          - "9e99a48a9960b14926bb7f3b02e22da2b0ab7280",
+        ] -> null
+      - url             = "oidc.eks.ap-southeast-2.amazonaws.com/id/703162F037B5C026B75AFC93D81896E6" -> null
+    }
+
+  # aws_iam_role.app will be destroyed
+  - resource "aws_iam_role" "app" {
+      - arn                   = "arn:aws:iam::<account-id>:role/ts-integration-search-platform-app" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRoleWithWebIdentity"
+                      - Condition = {
+                          - StringEquals = {
+                              - "oidc.eks.ap-southeast-2.amazonaws.com/id/703162F037B5C026B75AFC93D81896E6:aud" = "sts.amazonaws.com"
+                              - "oidc.eks.ap-southeast-2.amazonaws.com/id/703162F037B5C026B75AFC93D81896E6:sub" = "system:serviceaccount:tsis:tsis-app"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Federated = "arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/703162F037B5C026B75AFC93D81896E6"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-13T13:58:20Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "ts-integration-search-platform-app" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "ts-integration-search-platform-app" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+      - unique_id             = "AROAV2ONOHGT24JUJGDS4" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "feeds-and-secret" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "s3:GetObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::ts-integration-search-platform-feeds-a4ff34/*"
+                        },
+                      - {
+                          - Action   = [
+                              - "s3:ListBucket",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::ts-integration-search-platform-feeds-a4ff34"
+                        },
+                      - {
+                          - Action   = [
+                              - "secretsmanager:GetSecretValue",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:secretsmanager:ap-southeast-2:<account-id>:secret:ts-integration-search-platform/mongodb-uri-Mrt9wr"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.cluster will be destroyed
+  - resource "aws_iam_role" "cluster" {
+      - arn                   = "arn:aws:iam::<account-id>:role/ts-integration-search-platform-cluster" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = [
+                          - "sts:AssumeRole",
+                          - "sts:TagSession",
+                        ]
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "eks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-13T13:49:37Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "ts-integration-search-platform-cluster" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "ts-integration-search-platform-cluster" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+      - unique_id             = "AROAV2ONOHGTZ2BKVOXWE" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.node will be destroyed
+  - resource "aws_iam_role" "node" {
+      - arn                   = "arn:aws:iam::<account-id>:role/ts-integration-search-platform-node" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-13T13:49:37Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "ts-integration-search-platform-node" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+          - "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+          - "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "ts-integration-search-platform-node" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+      - unique_id             = "AROAV2ONOHGTRDMMB42QR" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role_policy.app will be destroyed
+  - resource "aws_iam_role_policy" "app" {
+      - id          = "ts-integration-search-platform-app:feeds-and-secret" -> null
+      - name        = "feeds-and-secret" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "s3:GetObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::ts-integration-search-platform-feeds-a4ff34/*"
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:ListBucket",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::ts-integration-search-platform-feeds-a4ff34"
+                    },
+                  - {
+                      - Action   = [
+                          - "secretsmanager:GetSecretValue",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:secretsmanager:ap-southeast-2:<account-id>:secret:ts-integration-search-platform/mongodb-uri-Mrt9wr"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "ts-integration-search-platform-app" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy_attachment.cluster will be destroyed
+  - resource "aws_iam_role_policy_attachment" "cluster" {
+      - id         = "ts-integration-search-platform-cluster/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy" -> null
+      - role       = "ts-integration-search-platform-cluster" -> null
+    }
+
+  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "ts-integration-search-platform-node/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly" -> null
+      - role       = "ts-integration-search-platform-node" -> null
+    }
+
+  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "ts-integration-search-platform-node/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy" -> null
+      - role       = "ts-integration-search-platform-node" -> null
+    }
+
+  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "ts-integration-search-platform-node/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy" -> null
+      - role       = "ts-integration-search-platform-node" -> null
+    }
+
+  # aws_internet_gateway.main will be destroyed
+  - resource "aws_internet_gateway" "main" {
+      - arn      = "arn:aws:ec2:ap-southeast-2:<account-id>:internet-gateway/igw-0d3cf6fbeb3507790" -> null
+      - id       = "igw-0d3cf6fbeb3507790" -> null
+      - owner_id = "<account-id>" -> null
+      - region   = "ap-southeast-2" -> null
+      - tags     = {
+          - "Name" = "ts-integration-search-platform"
+        } -> null
+      - tags_all = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "ts-integration-search-platform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+      - vpc_id   = "vpc-0723df1a8d6fbe5b5" -> null
+    }
+
+  # aws_launch_template.node will be destroyed
+  - resource "aws_launch_template" "node" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:<account-id>:launch-template/lt-067ffb95f6851d65b" -> null
+      - default_version                      = 1 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - id                                   = "lt-067ffb95f6851d65b" -> null
+      - latest_version                       = 1 -> null
+      - name                                 = "ts-integration-search-platform-node-0dcc327343504c30663b7f8bdb" -> null
+      - name_prefix                          = "ts-integration-search-platform-node-" -> null
+      - region                               = "ap-southeast-2" -> null
+      - security_group_names                 = [] -> null
+      - tags                                 = {} -> null
+      - tags_all                             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+      - user_data                            = "TUlNRS1WZXJzaW9uOiAxLjAKQ29udGVudC1UeXBlOiBtdWx0aXBhcnQvbWl4ZWQ7IGJvdW5kYXJ5PSJCT1VOREFSWSIKCi0tQk9VTkRBUlkKQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9ub2RlLmVrcy5hd3MKCmFwaVZlcnNpb246IG5vZGUuZWtzLmF3cy92MWFscGhhMQpraW5kOiBOb2RlQ29uZmlnCnNwZWM6CiAga3ViZWxldDoKICAgIGNvbmZpZzoKICAgICAgbWF4UG9kczogNDAKCi0tQk9VTkRBUlktLQo=" -> null
+      - vpc_security_group_ids               = [] -> null
+        # (8 unchanged attributes hidden)
+
+      - block_device_mappings {
+          - device_name  = "/dev/xvda" -> null
+            # (2 unchanged attributes hidden)
+
+          - ebs {
+              - delete_on_termination      = "true" -> null
+              - iops                       = 0 -> null
+              - throughput                 = 0 -> null
+              - volume_initialization_rate = 0 -> null
+              - volume_size                = 30 -> null
+              - volume_type                = "gp3" -> null
+                # (3 unchanged attributes hidden)
+            }
+        }
+
+      - metadata_options {
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+            # (3 unchanged attributes hidden)
+        }
+
+      - tag_specifications {
+          - resource_type = "instance" -> null
+          - tags          = {
+              - "Ephemeral" = "true"
+              - "ManagedBy" = "terraform"
+              - "Name"      = "ts-integration-search-platform-node"
+              - "Owner"     = "alvieirvansyah"
+              - "Project"   = "ts-integration-search-platform"
+            } -> null
+        }
+      - tag_specifications {
+          - resource_type = "volume" -> null
+          - tags          = {
+              - "Ephemeral" = "true"
+              - "ManagedBy" = "terraform"
+              - "Owner"     = "alvieirvansyah"
+              - "Project"   = "ts-integration-search-platform"
+            } -> null
+        }
+    }
+
+  # aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:<account-id>:route-table/rtb-081bb4629f971c792" -> null
+      - id               = "rtb-081bb4629f971c792" -> null
+      - owner_id         = "<account-id>" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-southeast-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0d3cf6fbeb3507790"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "ts-integration-search-platform-public"
+        } -> null
+      - tags_all         = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "ts-integration-search-platform-public"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+      - vpc_id           = "vpc-0723df1a8d6fbe5b5" -> null
+    }
+
+  # aws_route_table_association.public[0] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-030c51f1402e36bd9" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-081bb4629f971c792" -> null
+      - subnet_id      = "subnet-0f4e2e77ba5ce5b92" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public[1] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0a6971e9da5b92395" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-081bb4629f971c792" -> null
+      - subnet_id      = "subnet-04ac0a69a8650facd" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_s3_bucket.feeds will be destroyed
+  - resource "aws_s3_bucket" "feeds" {
+      - arn                         = "arn:aws:s3:::ts-integration-search-platform-feeds-a4ff34" -> null
+      - bucket                      = "ts-integration-search-platform-feeds-a4ff34" -> null
+      - bucket_domain_name          = "ts-integration-search-platform-feeds-a4ff34.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_region               = "ap-southeast-2" -> null
+      - bucket_regional_domain_name = "ts-integration-search-platform-feeds-a4ff34.s3.ap-southeast-2.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z1WCIGYICN2BYD" -> null
+      - id                          = "ts-integration-search-platform-feeds-a4ff34" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "ap-southeast-2" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "976a2444ae947687fe05a9dcc7e5de1a5e03fa9ccf7a3a09cec8fd013cafc38e" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - lifecycle_rule {
+          - abort_incomplete_multipart_upload_days = 0 -> null
+          - enabled                                = true -> null
+          - id                                     = "expire-feeds" -> null
+          - tags                                   = {} -> null
+            # (1 unchanged attribute hidden)
+
+          - expiration {
+              - days                         = 1 -> null
+              - expired_object_delete_marker = false -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_lifecycle_configuration.feeds will be destroyed
+  - resource "aws_s3_bucket_lifecycle_configuration" "feeds" {
+      - bucket                                 = "ts-integration-search-platform-feeds-a4ff34" -> null
+      - id                                     = "ts-integration-search-platform-feeds-a4ff34" -> null
+      - region                                 = "ap-southeast-2" -> null
+      - transition_default_minimum_object_size = "all_storage_classes_128K" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - id     = "expire-feeds" -> null
+          - status = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+
+          - expiration {
+              - days                         = 1 -> null
+              - expired_object_delete_marker = false -> null
+            }
+
+          - filter {
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_bucket_public_access_block.feeds will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "feeds" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "ts-integration-search-platform-feeds-a4ff34" -> null
+      - id                      = "ts-integration-search-platform-feeds-a4ff34" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "ap-southeast-2" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_secretsmanager_secret.mongodb_uri will be destroyed
+  - resource "aws_secretsmanager_secret" "mongodb_uri" {
+      - arn                            = "arn:aws:secretsmanager:ap-southeast-2:<account-id>:secret:ts-integration-search-platform/mongodb-uri-Mrt9wr" -> null
+      - description                    = "DocumentDB connection URI for the connectors and indexer" -> null
+      - force_overwrite_replica_secret = false -> null
+      - id                             = "arn:aws:secretsmanager:ap-southeast-2:<account-id>:secret:ts-integration-search-platform/mongodb-uri-Mrt9wr" -> null
+      - name                           = "ts-integration-search-platform/mongodb-uri" -> null
+      - recovery_window_in_days        = 0 -> null
+      - region                         = "ap-southeast-2" -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_secretsmanager_secret_version.mongodb_uri will be destroyed
+  - resource "aws_secretsmanager_secret_version" "mongodb_uri" {
+      - arn              = "arn:aws:secretsmanager:ap-southeast-2:<account-id>:secret:ts-integration-search-platform/mongodb-uri-Mrt9wr" -> null
+      - id               = "arn:aws:secretsmanager:ap-southeast-2:<account-id>:secret:ts-integration-search-platform/mongodb-uri-Mrt9wr|terraform-xQdyODf6QIkei7ZJjMd4xAUzJJ" -> null
+      - region           = "ap-southeast-2" -> null
+      - secret_arn       = "arn:aws:secretsmanager:ap-southeast-2:<account-id>:secret:ts-integration-search-platform/mongodb-uri-Mrt9wr" -> null
+      - secret_id        = "arn:aws:secretsmanager:ap-southeast-2:<account-id>:secret:ts-integration-search-platform/mongodb-uri-Mrt9wr" -> null
+      - secret_string    = (sensitive value) -> null
+      - secret_string_wo = (write-only attribute) -> null
+      - version_id       = "terraform-xQdyODf6QIkei7ZJjMd4xAUzJJ" -> null
+      - version_stages   = [
+          - "AWSCURRENT",
+        ] -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.docdb will be destroyed
+  - resource "aws_security_group" "docdb" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:<account-id>:security-group/sg-0f69748bb29105f35" -> null
+      - description            = "DocumentDB, reachable from inside the VPC only" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-0f69748bb29105f35" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "10.61.0.0/16",
+                ]
+              - description      = "DocumentDB from the VPC"
+              - from_port        = 27017
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 27017
+            },
+        ] -> null
+      - name                   = "ts-integration-search-platform-docdb" -> null
+      - owner_id               = "<account-id>" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+      - vpc_id                 = "vpc-0723df1a8d6fbe5b5" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_subnet.public[0] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-0f4e2e77ba5ce5b92" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.61.0.0/20" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0f4e2e77ba5ce5b92" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "<account-id>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name"                                                 = "ts-integration-search-platform-public-0"
+          - "kubernetes.io/cluster/ts-integration-search-platform" = "shared"
+          - "kubernetes.io/role/elb"                               = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Ephemeral"                                            = "true"
+          - "ManagedBy"                                            = "terraform"
+          - "Name"                                                 = "ts-integration-search-platform-public-0"
+          - "Owner"                                                = "alvieirvansyah"
+          - "Project"                                              = "ts-integration-search-platform"
+          - "kubernetes.io/cluster/ts-integration-search-platform" = "shared"
+          - "kubernetes.io/role/elb"                               = "1"
+        } -> null
+      - vpc_id                                         = "vpc-0723df1a8d6fbe5b5" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public[1] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-04ac0a69a8650facd" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.61.16.0/20" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-04ac0a69a8650facd" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "<account-id>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name"                                                 = "ts-integration-search-platform-public-1"
+          - "kubernetes.io/cluster/ts-integration-search-platform" = "shared"
+          - "kubernetes.io/role/elb"                               = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Ephemeral"                                            = "true"
+          - "ManagedBy"                                            = "terraform"
+          - "Name"                                                 = "ts-integration-search-platform-public-1"
+          - "Owner"                                                = "alvieirvansyah"
+          - "Project"                                              = "ts-integration-search-platform"
+          - "kubernetes.io/cluster/ts-integration-search-platform" = "shared"
+          - "kubernetes.io/role/elb"                               = "1"
+        } -> null
+      - vpc_id                                         = "vpc-0723df1a8d6fbe5b5" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_vpc.main will be destroyed
+  - resource "aws_vpc" "main" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:<account-id>:vpc/vpc-0723df1a8d6fbe5b5" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.61.0.0/16" -> null
+      - default_network_acl_id               = "acl-0d3c9d33de846abd3" -> null
+      - default_route_table_id               = "rtb-0d0c299af7809b9d5" -> null
+      - default_security_group_id            = "sg-070d0757a62985355" -> null
+      - dhcp_options_id                      = "dopt-0cc6daaaa6dc5ca73" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0723df1a8d6fbe5b5" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0d0c299af7809b9d5" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "<account-id>" -> null
+      - region                               = "ap-southeast-2" -> null
+      - tags                                 = {
+          - "Name" = "ts-integration-search-platform"
+        } -> null
+      - tags_all                             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "ts-integration-search-platform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "ts-integration-search-platform"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # random_id.bucket will be destroyed
+  - resource "random_id" "bucket" {
+      - b64_std     = "pP80" -> null
+      - b64_url     = "pP80" -> null
+      - byte_length = 3 -> null
+      - dec         = "10813236" -> null
+      - hex         = "a4ff34" -> null
+      - id          = "pP80" -> null
+    }
+
+  # random_password.docdb will be destroyed
+  - resource "random_password" "docdb" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 24 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+Plan: 0 to add, 0 to change, 35 to destroy.
+
+Changes to Outputs:
+  - app_role_arn      = "arn:aws:iam::<account-id>:role/ts-integration-search-platform-app" -> null
+  - cluster_name      = "ts-integration-search-platform" -> null
+  - docdb_endpoint    = "ts-integration-search-platform.cluster-c7uuag6y6eil.ap-southeast-2.docdb.amazonaws.com" -> null
+  - ecr_prefix        = "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/ts-integration-search-platform" -> null
+  - ecr_registry      = "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com" -> null
+  - feed_bucket       = "ts-integration-search-platform-feeds-a4ff34" -> null
+  - mongodb_secret_id = "ts-integration-search-platform/mongodb-uri" -> null
+  - region            = "ap-southeast-2" -> null
+aws_route_table_association.public[1]: Destroying... [id=rtbassoc-0a6971e9da5b92395]
+aws_route_table_association.public[0]: Destroying... [id=rtbassoc-030c51f1402e36bd9]
+aws_iam_role_policy.app: Destroying... [id=ts-integration-search-platform-app:feeds-and-secret]
+aws_eks_addon.after_nodes["kube-proxy"]: Destroying... [id=ts-integration-search-platform:kube-proxy]
+aws_ecr_repository.images["worker"]: Destroying... [id=ts-integration-search-platform/worker]
+aws_ecr_repository.images["node"]: Destroying... [id=ts-integration-search-platform/node]
+aws_s3_bucket_public_access_block.feeds: Destroying... [id=ts-integration-search-platform-feeds-a4ff34]
+aws_secretsmanager_secret_version.mongodb_uri: Destroying... [id=arn:aws:secretsmanager:ap-southeast-2:<account-id>:secret:ts-integration-search-platform/mongodb-uri-Mrt9wr|terraform-xQdyODf6QIkei7ZJjMd4xAUzJJ]
+aws_docdb_cluster_instance.main: Destroying... [id=ts-integration-search-platform-1]
+aws_s3_bucket_lifecycle_configuration.feeds: Destroying... [id=ts-integration-search-platform-feeds-a4ff34]
+aws_secretsmanager_secret_version.mongodb_uri: Destruction complete after 1s
+aws_eks_addon.after_nodes["coredns"]: Destroying... [id=ts-integration-search-platform:coredns]
+aws_iam_role_policy.app: Destruction complete after 1s
+aws_iam_role.app: Destroying... [id=ts-integration-search-platform-app]
+aws_ecr_repository.images["worker"]: Destruction complete after 1s
+aws_secretsmanager_secret.mongodb_uri: Destroying... [id=arn:aws:secretsmanager:ap-southeast-2:<account-id>:secret:ts-integration-search-platform/mongodb-uri-Mrt9wr]
+aws_ecr_repository.images["node"]: Destruction complete after 1s
+aws_route_table_association.public[1]: Destruction complete after 2s
+aws_route_table_association.public[0]: Destruction complete after 2s
+aws_route_table.public: Destroying... [id=rtb-081bb4629f971c792]
+aws_s3_bucket_public_access_block.feeds: Destruction complete after 2s
+aws_eks_addon.after_nodes["kube-proxy"]: Destruction complete after 2s
+aws_secretsmanager_secret.mongodb_uri: Destruction complete after 1s
+aws_s3_bucket_lifecycle_configuration.feeds: Destruction complete after 2s
+aws_s3_bucket.feeds: Destroying... [id=ts-integration-search-platform-feeds-a4ff34]
+aws_iam_role.app: Destruction complete after 1s
+aws_iam_openid_connect_provider.eks: Destroying... [id=arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/703162F037B5C026B75AFC93D81896E6]
+aws_iam_openid_connect_provider.eks: Destruction complete after 1s
+aws_eks_addon.after_nodes["coredns"]: Destruction complete after 2s
+aws_eks_node_group.main: Destroying... [id=ts-integration-search-platform:default]
+aws_route_table.public: Destruction complete after 1s
+aws_internet_gateway.main: Destroying... [id=igw-0d3cf6fbeb3507790]
+aws_s3_bucket.feeds: Destruction complete after 2s
+random_id.bucket: Destroying... [id=pP80]
+random_id.bucket: Destruction complete after 0s
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 00m10s elapsed]
+aws_eks_node_group.main: Still destroying... [id=ts-integration-search-platform:default, 00m10s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0d3cf6fbeb3507790, 00m10s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 00m20s elapsed]
+aws_eks_node_group.main: Still destroying... [id=ts-integration-search-platform:default, 00m20s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0d3cf6fbeb3507790, 00m20s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 00m30s elapsed]
+aws_eks_node_group.main: Still destroying... [id=ts-integration-search-platform:default, 00m30s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0d3cf6fbeb3507790, 00m30s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 00m40s elapsed]
+aws_eks_node_group.main: Still destroying... [id=ts-integration-search-platform:default, 00m40s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0d3cf6fbeb3507790, 00m40s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 00m50s elapsed]
+aws_eks_node_group.main: Still destroying... [id=ts-integration-search-platform:default, 00m50s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0d3cf6fbeb3507790, 00m50s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 01m00s elapsed]
+aws_eks_node_group.main: Still destroying... [id=ts-integration-search-platform:default, 01m00s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0d3cf6fbeb3507790, 01m00s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 01m10s elapsed]
+aws_eks_node_group.main: Still destroying... [id=ts-integration-search-platform:default, 01m10s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0d3cf6fbeb3507790, 01m10s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 01m20s elapsed]
+aws_eks_node_group.main: Still destroying... [id=ts-integration-search-platform:default, 01m20s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0d3cf6fbeb3507790, 01m20s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 01m30s elapsed]
+aws_eks_node_group.main: Still destroying... [id=ts-integration-search-platform:default, 01m30s elapsed]
+aws_internet_gateway.main: Still destroying... [id=igw-0d3cf6fbeb3507790, 01m30s elapsed]
+aws_internet_gateway.main: Destruction complete after 1m31s
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 01m40s elapsed]
+aws_eks_node_group.main: Still destroying... [id=ts-integration-search-platform:default, 01m40s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 01m50s elapsed]
+aws_eks_node_group.main: Still destroying... [id=ts-integration-search-platform:default, 01m50s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 02m00s elapsed]
+aws_eks_node_group.main: Still destroying... [id=ts-integration-search-platform:default, 02m00s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 02m10s elapsed]
+aws_eks_node_group.main: Destruction complete after 2m10s
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Destroying... [id=ts-integration-search-platform-node/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Destroying... [id=ts-integration-search-platform-node/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Destroying... [id=ts-integration-search-platform-node/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly]
+aws_eks_addon.vpc_cni: Destroying... [id=ts-integration-search-platform:vpc-cni]
+aws_launch_template.node: Destroying... [id=lt-067ffb95f6851d65b]
+aws_launch_template.node: Destruction complete after 0s
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Destruction complete after 1s
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Destruction complete after 1s
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Destruction complete after 1s
+aws_iam_role.node: Destroying... [id=ts-integration-search-platform-node]
+aws_eks_addon.vpc_cni: Destruction complete after 1s
+aws_eks_cluster.main: Destroying... [id=ts-integration-search-platform]
+aws_iam_role.node: Destruction complete after 1s
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 02m20s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 00m10s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 02m30s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 00m20s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 02m40s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 00m30s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 02m50s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 00m40s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 03m00s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 00m50s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 03m10s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 01m00s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 03m20s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 01m10s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 03m30s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 01m20s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 03m40s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 01m30s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 03m50s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 01m40s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 04m00s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 01m50s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 04m10s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 02m00s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 04m20s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 02m10s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 04m30s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 02m20s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 04m40s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 02m30s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 04m50s elapsed]
+aws_eks_cluster.main: Still destroying... [id=ts-integration-search-platform, 02m40s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 05m00s elapsed]
+aws_eks_cluster.main: Destruction complete after 2m48s
+aws_iam_role_policy_attachment.cluster: Destroying... [id=ts-integration-search-platform-cluster/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy]
+aws_iam_role_policy_attachment.cluster: Destruction complete after 2s
+aws_iam_role.cluster: Destroying... [id=ts-integration-search-platform-cluster]
+aws_iam_role.cluster: Destruction complete after 1s
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 05m10s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 05m20s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 05m30s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 05m40s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 05m50s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 06m00s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 06m10s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 06m20s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 06m30s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 06m40s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 06m50s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 07m00s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 07m10s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 07m20s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 07m30s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 07m40s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 07m50s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 08m00s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 08m10s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 08m20s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 08m30s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 08m40s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 08m50s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 09m00s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 09m10s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 09m20s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 09m30s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 09m40s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 09m50s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 10m00s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 10m10s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 10m20s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 10m30s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 10m40s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 10m50s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 11m00s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 11m10s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 11m20s elapsed]
+aws_docdb_cluster_instance.main: Still destroying... [id=ts-integration-search-platform-1, 11m30s elapsed]
+aws_docdb_cluster_instance.main: Destruction complete after 11m34s
+aws_docdb_cluster.main: Destroying... [id=ts-integration-search-platform]
+aws_docdb_cluster.main: Still destroying... [id=ts-integration-search-platform, 00m10s elapsed]
+aws_docdb_cluster.main: Still destroying... [id=ts-integration-search-platform, 00m20s elapsed]
+aws_docdb_cluster.main: Still destroying... [id=ts-integration-search-platform, 00m30s elapsed]
+aws_docdb_cluster.main: Still destroying... [id=ts-integration-search-platform, 00m40s elapsed]
+aws_docdb_cluster.main: Still destroying... [id=ts-integration-search-platform, 00m50s elapsed]
+aws_docdb_cluster.main: Destruction complete after 52s
+aws_docdb_subnet_group.main: Destroying... [id=ts-integration-search-platform]
+aws_security_group.docdb: Destroying... [id=sg-0f69748bb29105f35]
+random_password.docdb: Destroying... [id=none]
+random_password.docdb: Destruction complete after 0s
+aws_docdb_subnet_group.main: Destruction complete after 1s
+aws_subnet.public[0]: Destroying... [id=subnet-0f4e2e77ba5ce5b92]
+aws_subnet.public[1]: Destroying... [id=subnet-04ac0a69a8650facd]
+aws_subnet.public[0]: Destruction complete after 2s
+aws_subnet.public[1]: Destruction complete after 2s
+aws_security_group.docdb: Destruction complete after 3s
+aws_vpc.main: Destroying... [id=vpc-0723df1a8d6fbe5b5]
+aws_vpc.main: Destruction complete after 1s
+
+Destroy complete! Resources: 35 destroyed.
+[14:44:21] destroy finished

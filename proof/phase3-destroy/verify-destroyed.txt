@@ -1,0 +1,28 @@
+# 2026-12-13T14:44:27Z region ap-southeast-2, tag Project=ts-integration-search-platform
+OK    EKS clusters: none
+OK    EC2 instances: none
+OK    EC2 instances (k8s): none
+OK    EBS volumes: none
+OK    EBS volumes (k8s): none
+OK    Classic load balancers: none
+OK    Load balancers (v2): none
+OK    DocumentDB clusters: none
+OK    DocumentDB instances: none
+OK    DocumentDB snapshots: none
+OK    Secrets Manager secrets: none
+OK    NAT gateways: none
+OK    Elastic IPs: none
+OK    ECR repositories: none
+OK    S3 buckets: none
+OK    VPCs: none
+OK    CloudWatch log groups: none
+
+# tagging API (can lag by minutes; each billable type is confirmed above by a direct describe call)
+arn:aws:ec2:ap-southeast-2:<account-id>:volume/vol-001af469ac814aec9
+arn:aws:ec2:ap-southeast-2:<account-id>:instance/i-0d47cddc0a5d3e4fa
+
+# non-billable leftovers (IAM roles and OIDC providers, should be none)
+IAM roles: none
+EKS OIDC providers in the region (all projects): 0
+
+RESULT: nothing billable left

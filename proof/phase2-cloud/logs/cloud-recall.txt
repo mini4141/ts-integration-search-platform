@@ -1,0 +1,13 @@
+query                  category  recall@5  top 5
+tv                     tv            1.00  *A-HERO-01, A-HERO-02, A-009296, A-017997, A-013128
+television                           1.00  *A-HERO-01, *A-HERO-02, A-009296, A-017997, A-013128
+notebook                             1.00  *A-HERO-03, A-006937, A-001849, A-017569, A-016275
+trainers                             1.00  *A-HERO-04, A-013469, A-001131, A-017275, A-015793
+couch                                1.00  *A-HERO-05, A-018275, A-000793, A-012408, A-001795
+earphones                            1.00  *A-HERO-06, *A-HERO-08, A-007291, A-007904, A-011712
+coffee machine                       1.00  *A-HERO-07, A-009989, A-002081, A-010674, A-012918
+nordvik headphones                   1.00  *A-HERO-08, A-016034, A-006541, A-017085, A-002732
+mirrorless camera      cameras       1.00  *A-HERO-09, A-010377, A-007048, A-005730, A-006203
+air fryer                            1.00  *A-HERO-10, A-014155, A-013703, A-004639, A-011157
+
+mean recall@5 over 10 judged queries: 1.00  (* = judged relevant; threshold 0.8)

@@ -1,0 +1,69 @@
+# 2026-12-13T14:25:15Z index products
+Elasticsearch 8.19.8, cluster docker-cluster
+
+# search analyzer: 'tv' and 'coffee machine' expand through the synonym file
+tv -> television, tv
+coffee machine -> coffee, espresso, machine
+
+# query DSL built by search/src/query.ts for GET /search?q=tv&category=tv&size=3
+{
+    "size": 3,
+    "track_total_hits": true,
+    "query": {
+        "function_score": {
+            "query": {
+                "multi_match": {
+                    "query": "tv",
+                    "fields": [
+                        "title^3",
+                        "brand.text^2",
+                        "description"
+                    ],
+                    "operator": "and"
+                }
+            },
+            "functions": [
+                {
+                    "field_value_factor": {
+                        "field": "popularity",
+                        "factor": 0.01,
+                        "modifier": "square",
+                        "missing": 1
+                    }
+                }
+            ],
+            "boost_mode": "multiply"
+        }
+    },
+    "post_filter": {
+        "term": {
+            "category": "tv"
+        }
+    },
+    "aggs": {
+        "category": {
+            "terms": {
+                "field": "category",
+                "size": 20
+            }
+        },
+        "brand": {
+            "terms": {
+                "field": "brand",
+                "size": 10
+            }
+        }
+    }
+}
+
+# response
+2499 hits in 38 ms
+    6.659  partner-a:A-HERO-01    Aurora OLED Television 65 inch           tv     popularity 97.56
+    5.906  partner-a:A-HERO-02    Lumen QLED TV 55 inch                    tv     popularity 91.88
+    2.913  partner-a:A-009296     Corsa Compact QLED Television 75 inch    tv     popularity 67.48
+category facet: {'tv': 2499}
+brand facet:    {'Aurora': 226, 'Orbit': 223, 'Solace': 221, 'Vela': 218, 'Pinecrest': 216, 'Nordvik': 211, 'Halden': 210, 'Lumen': 204, 'Corsa': 203, 'Kestrel': 198}
+
+# index document count = run count (latest partner-a run)
+run e33b3000-c8e2-4b05-baa1-dbdd07d0e6ba: count 20000, documents in the index with this run_id: 20000
+documents in the index (all partners): 20000

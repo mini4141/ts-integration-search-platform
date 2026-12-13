@@ -1,0 +1,45 @@
+# 2026-12-13T14:26:03Z on-call drill (k8s): alert IndexerLagNotDraining, runbook runbooks/indexer-lag.md
++  0s  indexer_lag=0  alert=inactive  pages=[]
+
++  3s  1. failure: stop the indexer
+deployment.apps/indexer scaled
++  9s  2. traffic: run connector partner-b (5,000 records)
+   run ff3083c7-e235-426a-8df2-2d04cfc69e92
++ 10s  3. wait for the alert to fire and page on-call
++ 10s  indexer_lag=5000  alert=inactive  pages=[]
++ 20s  indexer_lag=5000  alert=pending  pages=[]
++ 29s  indexer_lag=5000  alert=pending  pages=[]
++ 39s  indexer_lag=5000  alert=pending  pages=[]
++ 48s  indexer_lag=5000  alert=firing  pages=[firing:IndexerLagNotDraining]
+
+# page received by the mock pager
+{
+ "received_at": "2026-12-13T14:26:55.452Z",
+ "status": "firing",
+ "alerts": [
+  {
+   "alertname": "IndexerLagNotDraining",
+   "severity": "page",
+   "summary": "Indexer lag is 5000 records and not draining",
+   "runbook": "runbooks/indexer-lag.md"
+  }
+ ]
+}
+
++ 56s  4. runbook step 3: restore the indexer
+Name:               argocd/tsis
+Namespace:          tsis
+Sync Status:        OutOfSync from b5cbf556cb6f78e534d174aad617d2298bdf79c8
+Health Status:      Healthy
+apps   Deployment      tsis       indexer         OutOfSync  Healthy        deployment.apps/indexer configured
+2026-12-13T14:27:15+00:00   apps  Deployment        tsis               indexer  OutOfSync  Healthy              
+2026-12-13T14:27:16+00:00   apps  Deployment        tsis               indexer  OutOfSync  Healthy              deployment.apps/indexer configured
+2026-12-13T14:27:16+00:00   apps  Deployment        tsis               indexer    Synced  Progressing              deployment.apps/indexer configured
+Phase:              Succeeded
+Message:            successfully synced (all tasks run)
+Waiting for deployment "indexer" rollout to finish: 0 of 1 updated replicas are available...
+deployment "indexer" successfully rolled out
++ 84s  5. verify: lag drains and the alert resolves
++ 85s  indexer_lag=0  alert=inactive  pages=[firing:IndexerLagNotDraining resolved:IndexerLagNotDraining]
+
++ 94s  drill passed: alert fired, on-call paged, indexer restored by the runbook, lag 0, alert resolved

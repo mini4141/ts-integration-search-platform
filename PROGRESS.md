@@ -27,7 +27,7 @@ Cloud window start: 2026-12-13T13:49:11Z (scripts/deploy.sh, AWS ap-southeast-2,
 - [x] Python worker
 - [x] Kubernetes, Helm
 - [x] GitOps with ArgoCD
-- [ ] Terraform on AWS
+- [x] Terraform on AWS
 - [x] OpenTelemetry, Prometheus, Grafana, alerting
 - [x] On-call practice and runbooks, CI/CD, image scanning
 
@@ -41,15 +41,15 @@ Cloud window start: 2026-12-13T13:49:11Z (scripts/deploy.sh, AWS ap-southeast-2,
 
 ## Phase 2: cloud (SPECS §10)
 
-- [ ] `screenshots/01-cloud-argocd.png`, `02-cloud-grafana.png`
-- [ ] `logs/cloud-run.txt`, `resources.txt`
+- [x] `screenshots/01-cloud-argocd.png`, `02-cloud-grafana.png`
+- [x] `logs/cloud-run.txt`, `resources.txt`
 
 ## Phase 3: destroy (SPECS §11)
 
-- [ ] `destroy.sh` deletes ArgoCD apps and LoadBalancers, empties S3 and ECR, runs `terraform destroy`
-- [ ] `verify-destroyed.sh` exit 0, output in `proof/phase3-destroy/`
+- [x] `destroy.sh` deletes ArgoCD apps and LoadBalancers, empties S3 and ECR, runs `terraform destroy`
+- [x] `verify-destroyed.sh` exit 0, output in `proof/phase3-destroy/`
 
 ## Phase 4: write-up
 
-- [ ] `docs/PORTFOLIO.md`
-- [ ] `README.md` current
+- [x] `docs/PORTFOLIO.md`
+- [x] `README.md` current
