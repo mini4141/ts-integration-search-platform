@@ -1,0 +1,95 @@
+# 2026-12-13T12:54:42Z connector run b938d9e5-e115-4e9a-be26-b5063cbb1744 for partner-a
+time    status      published   enricher_lag   indexer_lag    indexed
++1s     running             0           1500          2154        230
++5s     published       20000           3500          9720       6563
++9s     published       20000              0          3824      16176
++12s    complete        20000              0             0      20000
+
+run b938d9e5-e115-4e9a-be26-b5063cbb1744: 20000 records, published in 4.2 s, searchable after 10.5 s (started 2026-12-13T12:54:41.800Z, complete 2026-12-13T12:54:52.298Z)
+within a minute: yes
+
+# GET /search?q=tv&category=tv&size=3   (synonym tv -> television, category facet filter, popularity boost)
+{
+    "total": 3155,
+    "took_ms": 11,
+    "hits": [
+        {
+            "id": "partner-a:A-HERO-01",
+            "title": "Aurora OLED Television 65 inch",
+            "brand": "Aurora",
+            "category": "tv",
+            "price": 499,
+            "popularity": 97.56,
+            "score": 6.614
+        },
+        {
+            "id": "partner-a:A-HERO-02",
+            "title": "Lumen QLED TV 55 inch",
+            "brand": "Lumen",
+            "category": "tv",
+            "price": 499,
+            "popularity": 91.88,
+            "score": 5.867
+        },
+        {
+            "id": "partner-a:A-009296",
+            "title": "Corsa Compact QLED Television 75 inch",
+            "brand": "Corsa",
+            "category": "tv",
+            "price": 598.54,
+            "popularity": 67.48,
+            "score": 2.894
+        }
+    ],
+    "facets": {
+        "category": [
+            {
+                "key": "tv",
+                "count": 3155
+            }
+        ],
+        "brand": [
+            {
+                "key": "Aurora",
+                "count": 286
+            },
+            {
+                "key": "Solace",
+                "count": 275
+            },
+            {
+                "key": "Orbit",
+                "count": 273
+            },
+            {
+                "key": "Lumen",
+                "count": 272
+            },
+            {
+                "key": "Pinecrest",
+                "count": 268
+            },
+            {
+                "key": "Vela",
+                "count": 268
+            },
+            {
+                "key": "Halden",
+                "count": 263
+            },
+            {
+                "key": "Nordvik",
+                "count": 262
+            },
+            {
+                "key": "Corsa",
+                "count": 261
+            },
+            {
+                "key": "Tamarind",
+                "count": 255
+            }
+        ]
+    }
+}
+expected top hit partner-a:A-HERO-01: yes

@@ -1,0 +1,76 @@
+{{- $repo := .Values.repoURL -}}
+{{- $rev := .Values.revision -}}
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: observability-config
+  namespace: argocd
+  annotations: {argocd.argoproj.io/sync-wave: "0"}
+spec:
+  project: default
+  source: {repoURL: {{ $repo }}, targetRevision: {{ $rev }}, path: observability}
+  destination: {server: https://kubernetes.default.svc, namespace: monitoring}
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: prometheus
+  namespace: argocd
+  annotations: {argocd.argoproj.io/sync-wave: "1"}
+spec:
+  project: default
+  sources:
+    - repoURL: https://prometheus-community.github.io/helm-charts
+      chart: prometheus
+      targetRevision: {{ .Values.charts.prometheus }}
+      helm:
+        valueFiles: [$repo/observability/k8s/prometheus-values.yaml]
+    - {repoURL: {{ $repo }}, targetRevision: {{ $rev }}, ref: repo}
+  destination: {server: https://kubernetes.default.svc, namespace: monitoring}
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true, ServerSideApply=true]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: grafana
+  namespace: argocd
+  annotations: {argocd.argoproj.io/sync-wave: "1"}
+spec:
+  project: default
+  sources:
+    - repoURL: https://grafana.github.io/helm-charts
+      chart: grafana
+      targetRevision: {{ .Values.charts.grafana }}
+      helm:
+        valueFiles: [$repo/observability/k8s/grafana-values.yaml]
+    - {repoURL: {{ $repo }}, targetRevision: {{ $rev }}, ref: repo}
+  destination: {server: https://kubernetes.default.svc, namespace: monitoring}
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true]
+---
+# The platform. selfHeal is off on purpose: a manual change (the on-call drill scales the indexer to 0)
+# shows as OutOfSync until someone syncs, which is the runbook's restore step.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tsis
+  namespace: argocd
+  annotations: {argocd.argoproj.io/sync-wave: "2"}
+spec:
+  project: default
+  source:
+    repoURL: {{ $repo }}
+    targetRevision: {{ $rev }}
+    path: charts/tsis
+    helm:
+      valuesObject: {{- toYaml .Values.platform | nindent 8 }}
+  destination: {server: https://kubernetes.default.svc, namespace: tsis}
+  syncPolicy:
+    automated: {prune: true, selfHeal: false}
+    syncOptions: [CreateNamespace=true]

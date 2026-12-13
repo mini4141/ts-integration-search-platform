@@ -1,0 +1,82 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  node:
+    name: TypeScript - tsc, Vitest, Testcontainers (Kafka, Elasticsearch, MongoDB, S3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env: {OTEL_SDK_DISABLED: "true", KAFKAJS_NO_PARTITIONER_WARNING: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: {version: 9.15.9}
+      - uses: actions/setup-node@v4
+        with: {node-version: "20", cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
+      - run: pnpm exec vitest run --project unit --reporter default --reporter junit --outputFile.junit=reports/vitest-junit.xml
+      - run: pnpm exec vitest run --project integration --reporter default --reporter junit --outputFile.junit=reports/integration-junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: node-tests, path: reports}
+
+  worker:
+    name: Python worker - pytest (unit and Kafka)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: {OTEL_SDK_DISABLED: "true"}
+    defaults:
+      run: {working-directory: worker}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: worker/requirements-dev.txt}
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -v --junitxml=../reports/pytest-junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: pytest, path: reports}
+
+  lint:
+    name: Lint - shell, Helm, Terraform
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - uses: azure/setup-helm@v4
+      - run: for f in scripts/*.sh; do bash -n "$f"; done
+      - run: |
+          helm lint charts/tsis
+          helm lint charts/tsis --set mongodb.internal=false --set mongodb.secretId=x --set s3.internal=false \
+            --set image.registry=r --set search.serviceType=LoadBalancer --set serviceAccount.roleArn=arn
+          helm lint gitops
+      - run: |
+          terraform fmt -check -recursive infra
+          terraform -chdir=infra init -backend=false -input=false >/dev/null
+          terraform -chdir=infra validate
+
+  images:
+    name: Images, Trivy gate, Compose end to end (20,000 products, relevance)
+    needs: [node, worker]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env && docker compose build
+      - name: Trivy gate (fixable CRITICAL fails the build)
+        run: |
+          for img in tsis-node:local tsis-worker:local; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.76.2 image -q \
+              --scanners vuln --severity CRITICAL --ignore-unfixed --exit-code 1 "$img"
+          done
+      - run: docker compose up -d --wait
+      - run: bash scripts/seed.sh
+      - run: bash scripts/run-connector.sh partner-a
+      - run: python tests/relevance/recall.py http://localhost:18110 0.8
+      - if: failure()
+        run: docker compose logs --tail=60 connectors worker indexer search

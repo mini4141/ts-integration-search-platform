@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="3" failures="0" errors="0" time="277.949089506">
+    <testsuite name="tests/integration/f1-connector.test.ts" timestamp="2026-12-13T12:53:21.094Z" hostname="290d355d67da" tests="1" failures="0" errors="0" skipped="0" time="54.773833163">
+        <testcase classname="tests/integration/f1-connector.test.ts" name="F1 connector run &gt; publishes every feed record and stores the run with a count and a duration" time="8.971945191">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/f3-indexer.test.ts" timestamp="2026-12-13T12:53:21.109Z" hostname="290d355d67da" tests="1" failures="0" errors="0" skipped="0" time="115.718005298">
+        <testcase classname="tests/integration/f3-indexer.test.ts" name="F3 indexing &gt; indexes every enriched record of a run and marks the run complete" time="19.252776228">
+            <system-err>
+{&quot;level&quot;:&quot;ERROR&quot;,&quot;timestamp&quot;:&quot;2026-12-13T12:53:09.723Z&quot;,&quot;logger&quot;:&quot;kafkajs&quot;,&quot;message&quot;:&quot;[Connection] Response GroupCoordinator(key: 10, version: 2)&quot;,&quot;broker&quot;:&quot;host.docker.internal:39093&quot;,&quot;clientId&quot;:&quot;f3-test&quot;,&quot;error&quot;:&quot;The group coordinator is not available&quot;,&quot;correlationId&quot;:2,&quot;size&quot;:55}
+
+{&quot;level&quot;:&quot;ERROR&quot;,&quot;timestamp&quot;:&quot;2026-12-13T12:53:10.823Z&quot;,&quot;logger&quot;:&quot;kafkajs&quot;,&quot;message&quot;:&quot;[Consumer] Crash: KafkaJSNumberOfRetriesExceeded: This is not the correct coordinator for this group&quot;,&quot;groupId&quot;:&quot;indexer-f3&quot;,&quot;retryCount&quot;:5,&quot;stack&quot;:&quot;KafkaJSNonRetriableError\n  Caused by: KafkaJSError: This is not the correct coordinator for this group\n    at /app/node_modules/.pnpm/kafkajs@2.2.4/node_modules/kafkajs/src/consumer/consumerGroup.js:361:17\n    at processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at Runner.start (/app/node_modules/.pnpm/kafkajs@2.2.4/node_modules/kafkajs/src/consumer/runner.js:84:7)\n    at start (/app/node_modules/.pnpm/kafkajs@2.2.4/node_modules/kafkajs/src/consumer/index.js:243:7)\n    at Object.run (/app/node_modules/.pnpm/kafkajs@2.2.4/node_modules/kafkajs/src/consumer/index.js:304:5)\n    at /app/tests/integration/f3-indexer.test.ts:40:5\n    at file:///app/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20&quot;}
+
+{&quot;level&quot;:&quot;ERROR&quot;,&quot;timestamp&quot;:&quot;2026-12-13T12:53:10.826Z&quot;,&quot;logger&quot;:&quot;kafkajs&quot;,&quot;message&quot;:&quot;[Consumer] Restarting the consumer in 387ms&quot;,&quot;retryCount&quot;:5,&quot;retryTime&quot;:387,&quot;groupId&quot;:&quot;indexer-f3&quot;}
+
+            </system-err>
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/f4-search.test.ts" timestamp="2026-12-13T12:53:21.148Z" hostname="290d355d67da" tests="1" failures="0" errors="0" skipped="0" time="107.457251045">
+        <testcase classname="tests/integration/f4-search.test.ts" name="F4 search &gt; matches television for &quot;tv&quot;, boosts the popular one and returns category facets" time="8.897631904">
+        </testcase>
+    </testsuite>
+</testsuites>

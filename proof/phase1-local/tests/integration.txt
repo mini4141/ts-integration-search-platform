@@ -1,0 +1,26 @@
+
+ RUN  v3.2.7 /app
+
+
+
+{"level":30,"time":"2026-12-13T12:52:16.105Z","service":"tsis","run":"38e13da0-1e3e-49b4-af32-25a5ce3c49f1","partner":"partner-t","source":{"bucket":"feeds","key":"test.jsonl","format":"jsonl"},"msg":"connector run started"}
+{"level":30,"time":"2026-12-13T12:52:18.243Z","service":"tsis","run":"38e13da0-1e3e-49b4-af32-25a5ce3c49f1","partner":"partner-t","count":1000,"publish_ms":2161,"msg":"connector run published"}
+ ✓ |integration| tests/integration/f1-connector.test.ts > F1 connector run > publishes every feed record and stores the run with a count and a duration 8972ms
+stderr | tests/integration/f3-indexer.test.ts > F3 indexing > indexes every enriched record of a run and marks the run complete
+{"level":"ERROR","timestamp":"2026-12-13T12:53:09.723Z","logger":"kafkajs","message":"[Connection] Response GroupCoordinator(key: 10, version: 2)","broker":"host.docker.internal:39093","clientId":"f3-test","error":"The group coordinator is not available","correlationId":2,"size":55}
+
+stderr | tests/integration/f3-indexer.test.ts > F3 indexing > indexes every enriched record of a run and marks the run complete
+{"level":"ERROR","timestamp":"2026-12-13T12:53:10.823Z","logger":"kafkajs","message":"[Consumer] Crash: KafkaJSNumberOfRetriesExceeded: This is not the correct coordinator for this group","groupId":"indexer-f3","retryCount":5,"stack":"KafkaJSNonRetriableError\n  Caused by: KafkaJSError: This is not the correct coordinator for this group\n    at /app/node_modules/.pnpm/kafkajs@2.2.4/node_modules/kafkajs/src/consumer/consumerGroup.js:361:17\n    at processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at Runner.start (/app/node_modules/.pnpm/kafkajs@2.2.4/node_modules/kafkajs/src/consumer/runner.js:84:7)\n    at start (/app/node_modules/.pnpm/kafkajs@2.2.4/node_modules/kafkajs/src/consumer/index.js:243:7)\n    at Object.run (/app/node_modules/.pnpm/kafkajs@2.2.4/node_modules/kafkajs/src/consumer/index.js:304:5)\n    at /app/tests/integration/f3-indexer.test.ts:40:5\n    at file:///app/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"}
+
+stderr | tests/integration/f3-indexer.test.ts > F3 indexing > indexes every enriched record of a run and marks the run complete
+{"level":"ERROR","timestamp":"2026-12-13T12:53:10.826Z","logger":"kafkajs","message":"[Consumer] Restarting the consumer in 387ms","retryCount":5,"retryTime":387,"groupId":"indexer-f3"}
+
+ ✓ |integration| tests/integration/f4-search.test.ts > F4 search > matches television for "tv", boosts the popular one and returns category facets 8898ms
+ ✓ |integration| tests/integration/f3-indexer.test.ts > F3 indexing > indexes every enriched record of a run and marks the run complete 19253ms
+
+ Test Files  3 passed (3)
+      Tests  3 passed (3)
+   Start at  12:51:23
+   Duration  117.94s (transform 3.43s, setup 0ms, collect 4.29s, tests 277.95s, environment 1ms, prepare 717ms)
+
+JUNIT report written to /out/integration-junit.xml

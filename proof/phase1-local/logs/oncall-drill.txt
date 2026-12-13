@@ -1,0 +1,40 @@
+# 2026-12-13T12:55:42Z on-call drill (compose): alert IndexerLagNotDraining, runbook runbooks/indexer-lag.md
++  0s  indexer_lag=0  alert=inactive  pages=[]
+
++  1s  1. failure: stop the indexer
+ Container tsis-indexer-1 Stopped 
++  3s  2. traffic: run connector partner-b (5,000 records)
+   run 8187b262-7536-4847-8337-40ea634b9830
++  3s  3. wait for the alert to fire and page on-call
++  4s  indexer_lag=3307  alert=inactive  pages=[]
++ 10s  indexer_lag=5000  alert=inactive  pages=[]
++ 17s  indexer_lag=5000  alert=pending  pages=[]
++ 24s  indexer_lag=5000  alert=pending  pages=[]
++ 31s  indexer_lag=5000  alert=pending  pages=[]
++ 37s  indexer_lag=5000  alert=pending  pages=[]
++ 43s  indexer_lag=5000  alert=pending  pages=[]
++ 50s  indexer_lag=5000  alert=firing  pages=[firing:IndexerLagNotDraining]
+
+# page received by the mock pager
+{
+ "received_at": "2026-12-13T12:56:31.777Z",
+ "status": "firing",
+ "alerts": [
+  {
+   "alertname": "IndexerLagNotDraining",
+   "severity": "page",
+   "summary": "Indexer lag is 5000 records and not draining",
+   "runbook": "runbooks/indexer-lag.md"
+  }
+ ]
+}
+
++ 54s  4. runbook step 3: restore the indexer
+ Container tsis-indexer-1 Started 
++ 55s  5. verify: lag drains and the alert resolves
++ 56s  indexer_lag=5000  alert=firing  pages=[firing:IndexerLagNotDraining]
++ 62s  indexer_lag=0  alert=firing  pages=[firing:IndexerLagNotDraining]
++ 70s  indexer_lag=0  alert=inactive  pages=[firing:IndexerLagNotDraining]
++ 78s  indexer_lag=0  alert=inactive  pages=[firing:IndexerLagNotDraining]
+
++ 81s  drill passed: alert fired, on-call paged, indexer restored by the runbook, lag 0, alert resolved

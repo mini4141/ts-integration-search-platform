@@ -1,0 +1,81 @@
+{{- $root := . -}}
+{{- range $name, $svc := dict "connectors" (dict "port" 8081) "indexer" (dict "port" 8082) "search" (dict "port" 8080) }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    app: {{ $name }}
+    {{- include "tsis.labels" $root | nindent 4 }}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: {{ $name }}}}
+  template:
+    metadata:
+      labels: {app: {{ $name }}}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "{{ $svc.port }}", prometheus.io/path: /metrics}
+    spec:
+      serviceAccountName: tsis-app
+      enableServiceLinks: false
+      securityContext: {runAsNonRoot: true, runAsUser: 1000}
+      containers:
+        - name: {{ $name }}
+          image: {{ include "tsis.image" (list $root "node") }}
+          imagePullPolicy: {{ $root.Values.image.pullPolicy }}
+          command: [node, --import, ./dist/common/src/otel.js, dist/{{ $name }}/src/main.js]
+          env:
+            {{- include "tsis.nodeEnv" $root | nindent 12 }}
+            - {name: OTEL_SERVICE_NAME, value: {{ $name }}}
+            - {name: PORT, value: "{{ $svc.port }}"}
+          ports:
+            - {name: http, containerPort: {{ $svc.port }}}
+            {{- if eq $name "search" }}
+            - {name: grpc, containerPort: 50051}
+            {{- end }}
+          readinessProbe: {httpGet: {path: /healthz, port: {{ $svc.port }}}, periodSeconds: 10, failureThreshold: 6}
+          livenessProbe: {httpGet: {path: /healthz, port: {{ $svc.port }}}, initialDelaySeconds: 60, periodSeconds: 20}
+          resources: {{- toYaml $root.Values.resources.node | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+spec:
+  {{- if eq $name "search" }}
+  type: {{ $root.Values.search.serviceType }}
+  {{- end }}
+  selector: {app: {{ $name }}}
+  ports:
+    - {name: http, port: {{ if eq $name "search" }}80{{ else }}{{ $svc.port }}{{ end }}, targetPort: {{ $svc.port }}}
+    {{- if eq $name "search" }}
+    - {name: grpc, port: 50051, targetPort: 50051}
+    {{- end }}
+---
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  labels:
+    app: worker
+    {{- include "tsis.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: worker}}
+  template:
+    metadata:
+      labels: {app: worker}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "9100", prometheus.io/path: /metrics}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: worker
+          image: {{ include "tsis.image" (list . "worker") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - {name: KAFKA_BROKERS, value: "kafka:9092"}
+            - {name: OTEL_SERVICE_NAME, value: worker}
+            - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector:4317"}
+          ports: [{name: http, containerPort: 9100}]
+          readinessProbe: {httpGet: {path: /healthz, port: 9100}, periodSeconds: 10}
+          resources: {{- toYaml .Values.resources.worker | nindent 12 }}

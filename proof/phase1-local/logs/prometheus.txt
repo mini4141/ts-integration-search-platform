@@ -1,0 +1,40 @@
+# 2026-12-13T12:57:04Z Prometheus
+
+> sum by (group) (kafka_consumergroup_lag)
+  {'group': 'enricher'} 0
+  {'group': 'indexer'} 0
+
+> sum(connector_records_published_total)
+   25000
+
+> sum(worker_enriched_records_total)
+   25000
+
+> sum(indexer_indexed_records_total)
+   5000
+
+> sum by (category) (worker_enriched_records_total)
+  {'category': 'phones'} 3060
+  {'category': 'footwear'} 3170
+  {'category': 'laptops'} 3095
+  {'category': 'audio'} 3150
+  {'category': 'furniture'} 3184
+  {'category': 'kitchen'} 3129
+  {'category': 'tv'} 3155
+  {'category': 'cameras'} 3057
+
+> sum by (api) (search_queries_total)
+  {'api': 'rest'} 25
+  {'api': 'grpc'} 1
+
+> sum by (status) (oncall_pages_total)
+  {'status': 'firing'} 1
+  {'status': 'resolved'} 1
+
+> histogram_quantile(0.95, sum by (le) (rate(indexer_bulk_duration_seconds_bucket[15m])))
+   0.7166666666666659
+
+> alert rules
+  IndexerLagNotDraining    ok  state=inactive
+  KafkaConsumerLagHigh     ok  state=inactive
+  SearchErrors             ok  state=inactive

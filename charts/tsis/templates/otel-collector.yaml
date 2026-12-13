@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: otel-collector
+data:
+  config.yaml: |
+    {{- .Files.Get "files/otel-collector.yaml" | nindent 4 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-collector
+  labels:
+    app: otel-collector
+    {{- include "tsis.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: otel-collector}}
+  template:
+    metadata:
+      labels: {app: otel-collector}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8889"
+        checksum/config: {{ .Files.Get "files/otel-collector.yaml" | sha256sum | trunc 12 }}
+    spec:
+      containers:
+        - name: otel-collector
+          image: otel/opentelemetry-collector-contrib:0.116.1
+          args: [--config=/etc/otelcol/config.yaml]
+          ports: [{name: otlp-grpc, containerPort: 4317}, {name: otlp-http, containerPort: 4318}, {name: metrics, containerPort: 8889}]
+          resources: {{- toYaml .Values.resources.otel | nindent 12 }}
+          volumeMounts: [{name: config, mountPath: /etc/otelcol}]
+      volumes: [{name: config, configMap: {name: otel-collector}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: otel-collector
+spec:
+  selector: {app: otel-collector}
+  ports: [{name: otlp-grpc, port: 4317}, {name: otlp-http, port: 4318}, {name: metrics, port: 8889}]

@@ -1,0 +1,20 @@
+# argo/argo-cd: the parts the demo needs, small requests, anonymous read-only UI (screenshots).
+dex: {enabled: false}
+notifications: {enabled: false}
+applicationSet: {enabled: false}
+configs:
+  params:
+    server.insecure: true
+  cm:
+    users.anonymous.enabled: "true"
+    timeout.reconciliation: 30s
+  rbac:
+    policy.default: role:readonly
+controller:
+  resources: {requests: {cpu: 50m, memory: 192Mi}, limits: {memory: 768Mi}}
+repoServer:
+  resources: {requests: {cpu: 20m, memory: 96Mi}, limits: {memory: 384Mi}}
+server:
+  resources: {requests: {cpu: 20m, memory: 64Mi}, limits: {memory: 256Mi}}
+redis:
+  resources: {requests: {cpu: 10m, memory: 24Mi}, limits: {memory: 128Mi}}

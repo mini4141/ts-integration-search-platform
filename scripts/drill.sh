@@ -44,8 +44,8 @@ if [ "$MODE" = k8s ]; then
   kubectl -n tsis rollout status deploy/indexer --timeout=180s
 else docker compose start indexer 2>&1 | tail -1; fi
 echo "$(t)  5. verify: lag drains and the alert resolves"
-for _ in $(seq 1 60); do
+for _ in $(seq 1 90); do
   status; [ "$(indexer_lag)" = 0 ] && [ "$(alert_state)" = inactive ] && pages | grep -q "resolved:" && break; sleep 5
 done
-[ "$(alert_state)" = inactive ] && [ "$(indexer_lag)" = 0 ] || { echo "not recovered"; exit 1; }
+[ "$(alert_state)" = inactive ] && [ "$(indexer_lag)" = 0 ] && pages | grep -q "resolved:" || { echo "not recovered"; exit 1; }
 echo; echo "$(t)  drill passed: alert fired, on-call paged, indexer restored by the runbook, lag 0, alert resolved"

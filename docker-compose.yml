@@ -111,7 +111,7 @@ services:
     image: otel/opentelemetry-collector-contrib:0.116.1
     <<: *labels
     command: ["--config=/etc/otelcol/config.yaml"]
-    volumes: ["./observability/otel/collector.yaml:/etc/otelcol/config.yaml:ro"]
+    volumes: ["./charts/tsis/files/otel-collector.yaml:/etc/otelcol/config.yaml:ro"]
 
   prometheus:
     image: prom/prometheus:v3.5.0

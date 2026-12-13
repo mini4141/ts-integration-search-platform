@@ -1,0 +1,8 @@
+# The root Application (created by scripts/kind.sh or scripts/deploy.sh) passes repo, revision and the
+# environment's platform values; nothing account-specific is committed.
+repoURL: https://github.com/mini4141/ts-integration-search-platform.git
+revision: main
+charts:
+  prometheus: 31.2.0
+  grafana: 10.5.15
+platform: {}          # values for charts/tsis

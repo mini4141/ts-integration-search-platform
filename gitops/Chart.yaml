@@ -1,0 +1,5 @@
+apiVersion: v2
+name: tsis-apps
+description: App of apps - ArgoCD Applications for the platform chart, Prometheus, Grafana and the alert and dashboard config
+type: application
+version: 0.1.0

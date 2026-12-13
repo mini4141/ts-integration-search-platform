@@ -1,0 +1,36 @@
+# Defaults fit kind (everything in the cluster). The EKS values set mongodb.internal=false (DocumentDB through
+# Secrets Manager), s3.internal=false (S3 through IRSA), an ECR registry and a LoadBalancer for search.
+image:
+  registry: ""          # empty: local images tsis-node:<tag> and tsis-worker:<tag>; else <registry>/node:<tag>
+  tag: local
+  pullPolicy: IfNotPresent
+
+awsRegion: ap-southeast-2
+feedBucket: feeds
+
+serviceAccount:
+  roleArn: ""           # IRSA role for S3 and Secrets Manager (EKS)
+
+mongodb:
+  internal: true        # false: the URI comes from AWS Secrets Manager (secretId)
+  secretId: ""
+
+s3:
+  internal: true        # true: adobe/s3mock as the S3 stand-in
+
+search:
+  serviceType: ClusterIP
+
+kafka:
+  heap: -Xmx512m -Xms512m
+elasticsearch:
+  heap: -Xms1g -Xmx1g
+
+resources:
+  node: {requests: {cpu: 50m, memory: 128Mi}, limits: {memory: 384Mi}}
+  worker: {requests: {cpu: 50m, memory: 96Mi}, limits: {memory: 256Mi}}
+  kafka: {requests: {cpu: 100m, memory: 768Mi}, limits: {memory: 1Gi}}
+  elasticsearch: {requests: {cpu: 200m, memory: 1536Mi}, limits: {memory: 2Gi}}
+  mongodb: {requests: {cpu: 50m, memory: 256Mi}, limits: {memory: 512Mi}}
+  s3mock: {requests: {cpu: 20m, memory: 160Mi}, limits: {memory: 384Mi}}
+  otel: {requests: {cpu: 20m, memory: 64Mi}, limits: {memory: 256Mi}}

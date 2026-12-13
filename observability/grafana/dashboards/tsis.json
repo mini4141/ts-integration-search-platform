@@ -15,7 +15,7 @@
   {
    "id": 1,
    "type": "stat",
-   "title": "Documents indexed",
+   "title": "Documents indexed (15 min)",
    "datasource": {
     "type": "prometheus",
     "uid": "prometheus"
@@ -48,7 +48,7 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "sum(indexer_indexed_records_total) or vector(0)",
+     "expr": "sum(increase(indexer_indexed_records_total[15m])) or vector(0)",
      "datasource": {
       "type": "prometheus",
       "uid": "prometheus"
@@ -59,7 +59,7 @@
   {
    "id": 2,
    "type": "stat",
-   "title": "Records published by connectors",
+   "title": "Records published (15 min)",
    "datasource": {
     "type": "prometheus",
     "uid": "prometheus"
@@ -92,7 +92,7 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "sum(connector_records_published_total) or vector(0)",
+     "expr": "sum(increase(connector_records_published_total[15m])) or vector(0)",
      "datasource": {
       "type": "prometheus",
       "uid": "prometheus"
@@ -443,7 +443,7 @@
   {
    "id": 10,
    "type": "bargauge",
-   "title": "Enriched records by category",
+   "title": "Enriched records by category (15 min)",
    "datasource": {
     "type": "prometheus",
     "uid": "prometheus"
@@ -452,11 +452,12 @@
     "x": 0,
     "y": 20,
     "w": 24,
-    "h": 6
+    "h": 8
    },
    "options": {
-    "orientation": "vertical",
-    "displayMode": "basic",
+    "orientation": "horizontal",
+    "displayMode": "gradient",
+    "showUnfilled": true,
     "reduceOptions": {
      "calcs": [
       "lastNotNull"
@@ -467,14 +468,15 @@
     "defaults": {
      "color": {
       "mode": "palette-classic"
-     }
+     },
+     "decimals": 0
     },
     "overrides": []
    },
    "targets": [
     {
      "refId": "A",
-     "expr": "sum by (category) (worker_enriched_records_total)",
+     "expr": "sum by (category) (increase(worker_enriched_records_total[15m]))",
      "legendFormat": "{{category}}",
      "instant": true,
      "datasource": {

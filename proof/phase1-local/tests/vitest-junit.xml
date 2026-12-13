@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="6" failures="0" errors="0" time="0.11688613">
+    <testsuite name="common/src/kafka.test.ts" timestamp="2026-12-13T12:51:04.093Z" hostname="800d7f821bae" tests="1" failures="0" errors="0" skipped="0" time="0.004719302">
+        <testcase classname="common/src/kafka.test.ts" name="computeLag &gt; sums latest minus committed offsets, counting uncommitted partitions from the low watermark" time="0.002286701">
+        </testcase>
+    </testsuite>
+    <testsuite name="indexer/src/products-index.test.ts" timestamp="2026-12-13T12:51:04.102Z" hostname="800d7f821bae" tests="1" failures="0" errors="0" skipped="0" time="0.071022118">
+        <testcase classname="indexer/src/products-index.test.ts" name="products index &gt; loads the synonym file into a search-time synonym graph" time="0.067830416">
+        </testcase>
+    </testsuite>
+    <testsuite name="connectors/src/mapping.test.ts" timestamp="2026-12-13T12:51:04.108Z" hostname="800d7f821bae" tests="2" failures="0" errors="0" skipped="0" time="0.019581205">
+        <testcase classname="connectors/src/mapping.test.ts" name="applyMapping &gt; turns a partner record into the canonical raw record" time="0.012245303">
+        </testcase>
+        <testcase classname="connectors/src/mapping.test.ts" name="feed generator &gt; is deterministic and has ten judged hero products" time="0.003540601">
+        </testcase>
+    </testsuite>
+    <testsuite name="search/src/query.test.ts" timestamp="2026-12-13T12:51:04.119Z" hostname="800d7f821bae" tests="2" failures="0" errors="0" skipped="0" time="0.021563505">
+        <testcase classname="search/src/query.test.ts" name="buildQuery &gt; boosts by popularity and filters the category after the facets" time="0.014482104">
+        </testcase>
+        <testcase classname="search/src/query.test.ts" name="toResult &gt; shapes hits and facet buckets" time="0.003644601">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,10 @@
+# 2026-12-13T12:55:05.017Z database "tsis", server version 7.0.50, standalone
+# connectors (2)
+partner-a  schedule=hourly  source=s3://<feed-bucket>/partner-a.jsonl (jsonl) mapping={"sku":"sku","title":"name","brand":"brand","description":"desc","price_cents":"price_cents","rating":"stars","reviews":"review_count","category_hint":"dept"}
+partner-b  schedule=daily   source=s3://<feed-bucket>/partner-b.csv (csv) mapping={"sku":"product_id","title":"title","brand":"maker","price":"price","rating":"rating","reviews":"reviews","category_hint":"category_hint"}
+# latest 6 runs of 4
+started_at                partner    status      count  indexed  publish_s  searchable_s
+2026-12-13T12:54:41.800Z  partner-a  complete    20000    20000        4.2          10.5
+2026-12-13T12:31:21.786Z  partner-b  complete     5000     5000        0.7          51.1
+2026-12-13T12:24:39.778Z  partner-a  complete    20000    20000        5.2          13.2
+2026-12-13T12:18:47.520Z  partner-a  complete    20000    20000        3.2         340.8

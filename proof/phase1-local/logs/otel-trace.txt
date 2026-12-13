@@ -1,0 +1,11 @@
+# 2026-12-13T12:55:31Z GET /search?q=couch with traceparent 00-75138d16f92b2aac1e9a9daea0c9b694-...-01
+HTTP 200
+
+# spans with this trace id in the OpenTelemetry Collector (debug exporter)
+trace 75138d16f92b2aac1e9a9daea0c9b694: 0 spans
+
+# span metrics exported to Prometheus (traces_span_metrics_calls_total, by service)
+  connectors 178
+  indexer 130
+  search 204
+  worker 40

@@ -14,6 +14,9 @@ RUN pnpm run build && pnpm prune --prod
 FROM node:20-bookworm-slim
 ENV NODE_ENV=production
 WORKDIR /app
+# Patched Debian packages; npm, npx and corepack are not needed at runtime (and carry their own CVEs).
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/* \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 # Amazon DocumentDB requires TLS with the RDS CA bundle.
 ADD --chmod=644 https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem /app/certs/global-bundle.pem
 COPY --from=build /app/node_modules ./node_modules

@@ -1,0 +1,30 @@
+# prometheus-community/prometheus: server and Alertmanager, no persistence, 5 s scrapes of annotated pods.
+kube-state-metrics: {enabled: false}
+prometheus-node-exporter: {enabled: false}
+prometheus-pushgateway: {enabled: false}
+server:
+  persistentVolume: {enabled: false}
+  retention: 1d
+  global: {scrape_interval: 5s, scrape_timeout: 4s, evaluation_interval: 5s}
+  resources: {requests: {cpu: 50m, memory: 256Mi}, limits: {memory: 768Mi}}
+  extraConfigmapMounts:
+    - {name: tsis-alerts, mountPath: /etc/tsis-rules, configMap: tsis-alerts, readOnly: true}
+serverFiles:
+  prometheus.yml:
+    rule_files: [/etc/tsis-rules/alerts.yml]
+alertmanager:
+  enabled: true
+  persistence: {enabled: false}
+  resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {memory: 128Mi}}
+  config:
+    global: {}
+    route:
+      receiver: oncall
+      group_by: [alertname]
+      group_wait: 5s
+      group_interval: 30s
+      repeat_interval: 1h
+    receivers:
+      - name: oncall
+        webhook_configs:
+          - {url: "http://connectors.tsis.svc.cluster.local:8081/oncall/page", send_resolved: true}

@@ -1,0 +1,69 @@
+# 2026-12-13T12:54:57Z index products
+Elasticsearch 8.19.8, cluster docker-cluster
+
+# search analyzer: 'tv' and 'coffee machine' expand through the synonym file
+tv -> television, tv
+coffee machine -> coffee, espresso, machine
+
+# query DSL built by search/src/query.ts for GET /search?q=tv&category=tv&size=3
+{
+    "size": 3,
+    "track_total_hits": true,
+    "query": {
+        "function_score": {
+            "query": {
+                "multi_match": {
+                    "query": "tv",
+                    "fields": [
+                        "title^3",
+                        "brand.text^2",
+                        "description"
+                    ],
+                    "operator": "and"
+                }
+            },
+            "functions": [
+                {
+                    "field_value_factor": {
+                        "field": "popularity",
+                        "factor": 0.01,
+                        "modifier": "square",
+                        "missing": 1
+                    }
+                }
+            ],
+            "boost_mode": "multiply"
+        }
+    },
+    "post_filter": {
+        "term": {
+            "category": "tv"
+        }
+    },
+    "aggs": {
+        "category": {
+            "terms": {
+                "field": "category",
+                "size": 20
+            }
+        },
+        "brand": {
+            "terms": {
+                "field": "brand",
+                "size": 10
+            }
+        }
+    }
+}
+
+# response
+3155 hits in 38 ms
+    6.614  partner-a:A-HERO-01    Aurora OLED Television 65 inch           tv     popularity 97.56
+    5.867  partner-a:A-HERO-02    Lumen QLED TV 55 inch                    tv     popularity 91.88
+    2.894  partner-a:A-009296     Corsa Compact QLED Television 75 inch    tv     popularity 67.48
+category facet: {'tv': 3155}
+brand facet:    {'Aurora': 286, 'Solace': 275, 'Orbit': 273, 'Lumen': 272, 'Pinecrest': 268, 'Vela': 268, 'Halden': 263, 'Nordvik': 262, 'Corsa': 261, 'Tamarind': 255}
+
+# index document count = run count (latest partner-a run)
+run b938d9e5-e115-4e9a-be26-b5063cbb1744: count 20000, documents in the index with this run_id: 20000
+documents in the index (all partners): 25000

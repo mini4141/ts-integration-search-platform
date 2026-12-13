@@ -1,0 +1,41 @@
+# Single-node Elasticsearch from the official image (Elastic's Helm charts are retired); the index is
+# rebuilt from the feeds if the pod restarts.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: elasticsearch
+  labels:
+    app: elasticsearch
+    {{- include "tsis.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: elasticsearch}}
+  template:
+    metadata:
+      labels: {app: elasticsearch}
+    spec:
+      containers:
+        - name: elasticsearch
+          image: docker.elastic.co/elasticsearch/elasticsearch:8.19.8
+          ports: [{name: http, containerPort: 9200}]
+          env:
+            - {name: discovery.type, value: single-node}
+            - {name: xpack.security.enabled, value: "false"}
+            - {name: node.store.allow_mmap, value: "false"}
+            - {name: ES_JAVA_OPTS, value: {{ .Values.elasticsearch.heap | quote }}}
+          readinessProbe:
+            httpGet: {path: "/_cluster/health?local=true", port: 9200}
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          resources: {{- toYaml .Values.resources.elasticsearch | nindent 12 }}
+          volumeMounts: [{name: data, mountPath: /usr/share/elasticsearch/data}]
+      volumes: [{name: data, emptyDir: {}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: elasticsearch
+spec:
+  selector: {app: elasticsearch}
+  ports: [{name: http, port: 9200}]

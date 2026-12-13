@@ -15,6 +15,8 @@ if (process.env.OTEL_SDK_DISABLED !== 'true') {
         '@opentelemetry/instrumentation-dns': { enabled: false },
         '@opentelemetry/instrumentation-net': { enabled: false },
         '@opentelemetry/instrumentation-pino': { enabled: true },
+        // Health checks and Prometheus scrapes are not traced.
+        '@opentelemetry/instrumentation-http': { ignoreIncomingRequestHook: (req) => /^\/(healthz|metrics)/.test(req.url ?? '') },
       }),
     ],
   });
