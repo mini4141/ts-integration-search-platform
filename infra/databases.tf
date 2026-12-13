@@ -59,5 +59,5 @@ resource "aws_secretsmanager_secret" "mongodb_uri" {
 
 resource "aws_secretsmanager_secret_version" "mongodb_uri" {
   secret_id     = aws_secretsmanager_secret.mongodb_uri.id
-  secret_string = "mongodb://tsis:${random_password.docdb.result}@${aws_docdb_cluster.main.endpoint}:27017/tsis?tls=true&tlsCAFile=/app/certs/global-bundle.pem&replicaSet=rs0&readPreference=secondaryPreferred&retryWrites=false"
+  secret_string = "mongodb://tsis:${random_password.docdb.result}@${aws_docdb_cluster.main.endpoint}:27017/tsis?tls=true&tlsCAFile=/app/certs/global-bundle.pem&replicaSet=rs0&readPreference=secondaryPreferred&retryWrites=false&authMechanism=SCRAM-SHA-1"
 }
