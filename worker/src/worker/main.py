@@ -7,7 +7,7 @@ import sys
 import threading
 from wsgiref.simple_server import WSGIRequestHandler, make_server
 
-from confluent_kafka import Consumer, Producer
+from confluent_kafka import Consumer, KafkaError, KafkaException, Producer
 from opentelemetry import trace
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
 from opentelemetry.sdk.resources import Resource
@@ -94,7 +94,12 @@ def run(brokers: str, stop: threading.Event, group: str = "enricher"):
                 n = process_batch(messages, producer)
                 span.set_attribute("messaging.batch.message_count", len(messages))
                 span.set_attribute("worker.enriched", n)
-            consumer.commit(asynchronous=False)
+            try:
+                consumer.commit(asynchronous=False)
+            except KafkaException as err:
+                # Nothing to commit when the batch held only errors (for example a topic not created yet).
+                if err.args[0].code() != KafkaError._NO_OFFSET:
+                    raise
     finally:
         consumer.close()
 

@@ -1,6 +1,6 @@
 # PROGRESS
 
-Cloud window start: _not started_
+Cloud window start: 2026-12-13T13:49:11Z (scripts/deploy.sh, AWS ap-southeast-2, profile deployer). Hard limit 2 h: destroy by 2026-12-13T15:49:11Z at the latest.
 
 ## Baseline (2026-12-13, before any build)
 
