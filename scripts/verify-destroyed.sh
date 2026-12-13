@@ -35,8 +35,9 @@ echo "# tagging API (can lag by minutes; each billable type is confirmed above b
 aws resourcegroupstaggingapi get-resources --tag-filters "Key=Project,Values=$PROJECT" --query 'ResourceTagMappingList[].ResourceARN' --output text | tr '\t' '\n' | sed '/^$/d' || true
 echo
 echo "# non-billable leftovers (IAM roles and OIDC providers, should be none)"
-aws iam list-roles --query "Roles[?starts_with(RoleName,'$PROJECT')].RoleName" --output text | sed 's/^$/roles: none/'
-aws iam list-open-id-connect-providers --output text | grep -c "oidc.eks.$AWS_REGION" | sed 's/^/EKS OIDC providers in the region (all projects): /'
+roles="$(aws iam list-roles --query "Roles[?starts_with(RoleName,'$PROJECT')].RoleName" --output text | tr -d '\r')"
+echo "IAM roles: ${roles:-none}"
+echo "EKS OIDC providers in the region (all projects): $(aws iam list-open-id-connect-providers --output text | grep -c "oidc.eks.$AWS_REGION" || true)"
 echo
 if [ "$left" = 0 ]; then echo "RESULT: nothing billable left"; else echo "RESULT: billable resources remain"; fi
 exit "$left"
